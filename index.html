@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./styles.css?v=3.1">
   <script src="./script.js?v=3.1" defer></script>
-<style id="expertise-layout-v26">#expertise.expertise-fullbleed{display:block;width:100%;max-width:none;margin:0;padding:118px 0;background:#f5f5f7;border:0;box-shadow:none;clip-path:none;overflow:visible}#expertise .expertise-inner{background:transparent}#expertise .service-card{background:#fff}@media(max-width:700px){#expertise.expertise-fullbleed{padding:82px 0}}</style></head>
+<style id="expertise-layout-v26">#expertise.expertise-fullbleed{display:block;width:100%;max-width:none;margin:0;padding:118px 0;background:#f5f5f7;border:0;box-shadow:none;clip-path:none;overflow:visible}#expertise .expertise-inner{background:transparent}#expertise .service-card{background:#fff}@media(max-width:700px){#expertise.expertise-fullbleed{padding:82px 0}}</style><style>.nav-shell .theme-toggle{display:none!important}</style></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
@@ -25,7 +25,7 @@
         <a href="work.html">Work</a><a href="expertise.html">Expertise</a><a href="approach.html">Approach</a><a href="about.html">About</a>
       </nav>
       <a class="nav-contact" href="contact.html">Let's talk <span aria-hidden="true">↗</span></a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span></button>
+      <button id="theme-direct" type="button" aria-label="Switch color theme" style="display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #8885;background:transparent;color:inherit;cursor:pointer;font-size:22px;flex:none" onclick="var d=document.documentElement;var t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;this.textContent=t==='dark'?'☀':'☾';try{localStorage.setItem('pratik-theme',t)}catch(e){}">☾</button><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span></button>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" inert>
       <a href="work.html">Selected work</a><a href="expertise.html">What I do</a><a href="approach.html">My approach</a><a href="about.html">About me</a><a href="contact.html">Let's talk <span aria-hidden="true">↗</span></a>
@@ -144,5 +144,5 @@
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="#top">pratik<span>.</span></a><span>Independent automation specialist · Maharashtra, India</span><span>© <span id="year">2026</span> Pratik Manusmare.</span></div></footer>
-</body>
+<script>try{var t=localStorage.getItem('pratik-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.getElementById('theme-direct').textContent=t==='dark'?'☀':'☾'}catch(e){}</script></body>
 </html>

@@ -40,3 +40,6 @@ main .detail-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:
 
 /* V2.3 card zoom */
 .expertise-section{clip-path:none;box-shadow:none;background:#f5f5f7}.service-grid,.detail-grid{overflow:visible;gap:28px}.service-grid .service-card,.detail-grid .detail-card{position:relative;background:#fff;border-radius:28px;box-shadow:0 5px 18px #00000018;transform:scale(1);transition:transform .32s ease,box-shadow .32s ease}.service-grid .service-card:hover,.detail-grid .detail-card:hover{transform:scale(1.04);box-shadow:0 18px 42px #00000029;z-index:3}@media(prefers-reduced-motion:reduce){.service-grid .service-card:hover,.detail-grid .detail-card:hover{transform:none;transition:none}}
+
+/* V2.3 card zoom */
+.expertise-section{clip-path:none;box-shadow:none;background:#f5f5f7}.service-grid,.detail-grid{overflow:visible;gap:28px}.service-grid .service-card,.detail-grid .detail-card{position:relative;background:#fff;border-radius:28px;box-shadow:0 5px 18px #00000018;transform:scale(1);transition:transform .32s ease,box-shadow .32s ease}.service-grid .service-card:hover,.detail-grid .detail-card:hover{transform:scale(1.04);box-shadow:0 18px 42px #00000029;z-index:3}@media(prefers-reduced-motion:reduce){.service-grid .service-card:hover,.detail-grid .detail-card:hover{transform:none;transition:none}}

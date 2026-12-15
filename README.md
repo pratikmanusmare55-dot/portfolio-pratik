@@ -52,3 +52,6 @@ GitHub Pages settings are managed by the repository owner; committing files alon
 - [ ] Verify mailto, Fiverr and LinkedIn destinations.
 - [ ] Confirm GitHub Pages is enabled and the page is accessible.
 - [ ] Validate screenshot appearance in Safari, Chrome and Firefox.
+
+## V2 multi-page structure
+16 HTML pages: home, work, expertise, approach, about, contact, six service pages and four project pages. Shared CSS and JS; existing SVG illustrations reused. Detail workflows and capabilities are proposed examples, not verified client outcomes. Browser QA and live deployment verification remain pending.

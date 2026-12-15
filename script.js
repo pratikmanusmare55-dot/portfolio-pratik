@@ -61,3 +61,5 @@
     document.querySelectorAll("main section[id]").forEach(section => visible.observe(section));
   }
 })();
+
+(()=>{const root=document.documentElement;let saved;try{saved=localStorage.getItem("pratik-theme")}catch{}const media=matchMedia("(prefers-color-scheme: dark)");const button=document.createElement("button");button.type="button";button.className="theme-toggle";const menu=document.querySelector(".menu-toggle");if(menu)menu.before(button);function apply(dark){root.dataset.theme=dark?"dark":"light";button.textContent=dark?"☀":"☾";button.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");button.title=button.getAttribute("aria-label");button.setAttribute("aria-pressed",String(dark))}apply(saved?saved==="dark":media.matches);button.addEventListener("click",()=>{const dark=root.dataset.theme!=="dark";saved=dark?"dark":"light";try{localStorage.setItem("pratik-theme",saved)}catch{}apply(dark)});media.addEventListener?.("change",e=>{if(!saved)apply(e.matches)})})();

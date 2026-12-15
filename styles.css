@@ -31,3 +31,6 @@ button{font:inherit}img,svg{display:block;max-width:100%}img{height:auto}.contai
 
 /* Detail CTA alignment */
 main .detail-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;text-align:center;padding:72px 24px;background:#f5f5f7}main .detail-cta h2{flex:0 0 100%;text-align:center;margin:0 0 16px;font-size:clamp(32px,5vw,60px);line-height:1.1;letter-spacing:-.05em}main .detail-card{display:block}main section:has(>.detail-grid){padding-bottom:48px}@media(max-width:700px){main .detail-cta{padding:48px 20px}}
+
+/* Remove decorative sequence numbering across portfolio */
+.project-count{font-size:0;gap:0}.project-count>span{font-size:11px;letter-spacing:.12em}.approach-number,.detail-features article>span:first-child{display:none}.detail-flow{list-style:none}.detail-flow li::marker{content:""}.approach-step{grid-template-rows:auto auto auto}

@@ -42,7 +42,6 @@ main .detail-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:
 .service-grid,.detail-grid{overflow:visible;gap:28px}.service-grid .service-card,.detail-grid .detail-card{position:relative;background:#fff;border-radius:28px;box-shadow:0 5px 18px #00000018;transform:scale(1);transition:transform .32s ease,box-shadow .32s ease}.service-grid .service-card:hover,.detail-grid .detail-card:hover{transform:scale(1.04);box-shadow:0 18px 42px #00000029;z-index:3}@media(prefers-reduced-motion:reduce){.service-grid .service-card:hover,.detail-grid .detail-card:hover{transform:none;transition:none}}
 
 /* V2.3 card zoom */
-.service-grid,.detail-grid{overflow:visible;gap:28px}.service-grid .service-card,.detail-grid .detail-card{position:relative;background:#fff;border-radius:28px;box-shadow:0 5px 18px #00000018;transform:scale(1);transition:transform .32s ease,box-shadow .32s ease}.service-grid .service-card:hover,.detail-grid .detail-card:hover{transform:scale(1.04);box-shadow:0 18px 42px #00000029;z-index:3}@media(prefers-reduced-motion:reduce){.service-grid .service-card:hover,.detail-grid .detail-card:hover{transform:none;transition:none}}
 
 /* Seamless expertise background: no visible container edges */
 main .expertise-section .service-grid{background:transparent;overflow:visible}
@@ -92,10 +91,8 @@ body{overflow-wrap:break-word}
 .detail-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(hover:none),(pointer:coarse){
-.service-grid .service-card:hover,.detail-grid .detail-card:hover{transform:none}
 .project:hover .project-media img{transition:none}
 .button:hover{transform:none}
-}
 @media(max-width:360px){.container{width:calc(100% - 28px)}.project-copy{padding-inline:18px}.hero-actions{flex-direction:column;align-items:center}.detail-flow{grid-template-columns:1fr}.nav-shell{gap:8px}}
 
 /* Apple-inspired circular action arrows */

@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img"><rect x="0" y="0" width="64" height="64" rx="16" fill="#0071e3" /><text x="15" y="46" font-family="Arial,Helvetica,sans-serif" font-size="42" font-weight="700" fill="#fff" >p.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2980eb" />
+      <stop offset="100%" stop-color="#1452c2" />
+    </linearGradient>
+    <linearGradient id="greyGradTR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#606065" />
+      <stop offset="100%" stop-color="#424245" />
+    </linearGradient>
+    <linearGradient id="greyGradBL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#606065" />
+      <stop offset="100%" stop-color="#424245" />
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60d2ff" />
+      <stop offset="100%" stop-color="#34b2f2" />
+    </linearGradient>
+  </defs>
+  <g id="logo-blocks">
+    <rect id="block-tl" x="191" y="191" width="320" height="320" rx="96" fill="url(#blueGrad)" />
+    <rect id="block-tr" x="618" y="191" width="214" height="214" rx="64" fill="url(#greyGradTR)" />
+    <rect id="block-br" x="512" y="512" width="320" height="320" rx="96" fill="url(#cyanGrad)" />
+    <rect id="block-bl" x="191" y="618" width="214" height="214" rx="64" fill="url(#greyGradBL)" />
+  </g>
+</svg>

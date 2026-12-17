@@ -34,7 +34,20 @@ html[data-theme=dark] #greeting bdi{color:#6bb8ff}
 html[data-theme=dark] #receipt h1 span{background-image:linear-gradient(110deg,#57b4ff,#ad94ff)}
 @media(max-width:520px){#receipt{background:radial-gradient(ellipse 74% 37% at 50% 33%,var(--glow,#eef6ff),transparent)}#receipt .art{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){#receipt *{animation:none!important}}
-</style></head><body><header class="site-header" id="top">
+</style><style id="pratik-block-loader-css">
+#inquiry-loader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:var(--paper,#fff);color:var(--ink,#1d1d1f);text-align:center}
+#inquiry-loader[hidden]{display:none!important}
+#inquiry-loader .loader-inner{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px}
+#inquiry-loader .loader-mark{position:relative;width:136px;height:136px;flex:none}
+#inquiry-loader .loader-block{position:absolute;transform-origin:center;animation:pratik-block-pulse 1.6s ease-in-out infinite}
+#inquiry-loader .loader-tl{left:18.65234375%;top:18.65234375%;width:31.25%;height:31.25%;border-radius:30%;background:linear-gradient(135deg,#2980eb,#1452c2)}
+#inquiry-loader .loader-tr{left:60.3515625%;top:18.65234375%;width:20.8984375%;height:20.8984375%;border-radius:29.91%;background:linear-gradient(135deg,#606065,#424245);animation-delay:.15s}
+#inquiry-loader .loader-br{left:50%;top:50%;width:31.25%;height:31.25%;border-radius:30%;background:linear-gradient(135deg,#60d2ff,#34b2f2);animation-delay:.3s}
+#inquiry-loader .loader-bl{left:18.65234375%;top:60.3515625%;width:20.8984375%;height:20.8984375%;border-radius:29.91%;background:linear-gradient(135deg,#606065,#424245);animation-delay:.45s}
+#inquiry-loader .loader-label{font-size:14px;color:var(--muted,#6e6e73);margin:0}
+@keyframes pratik-block-pulse{0%,55%,100%{transform:scale(1);opacity:1}25%{transform:scale(.78);opacity:.62}}
+@media(prefers-reduced-motion:reduce){#inquiry-loader .loader-block{animation:none}}
+</style></head><body><div id="inquiry-loader" hidden role="status" aria-live="polite"><div class="loader-inner"><div class="loader-mark" aria-hidden="true"><span class="loader-block loader-tl"></span><span class="loader-block loader-tr"></span><span class="loader-block loader-br"></span><span class="loader-block loader-bl"></span></div><p class="loader-label">Sending inquiry…</p></div></div><header class="site-header" id="top">
     <div class="nav-shell container">
       <a class="wordmark" href="index.html" aria-label="Pratik Manusmare, home">pratik<span aria-hidden="true">.</span></a>
       <nav class="desktop-nav" aria-label="Primary navigation">
@@ -127,6 +140,7 @@ q('form').onsubmit=async e=>{
    if(key!==lastPayload){retryKey=crypto.randomUUID();lastPayload=key}
    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);
    const enabled=Array.from(form.elements).filter(el=>!el.disabled&&el.tagName!=='FIELDSET');enabled.forEach(el=>el.disabled=true);busy=true;q('send').textContent='Sending…';result.textContent='Sending…';q('send').disabled=q('fallback').disabled=true;
+   form.setAttribute('aria-busy','true');q('inquiry-loader').hidden=false;
    try{
      if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint))throw Error();
      const response=await fetch(endpoint,{method:'POST',body:JSON.stringify({...payload,id:retryKey}),credentials:'omit',signal:ctrl.signal,referrerPolicy:'no-referrer'});
@@ -136,7 +150,7 @@ q('form').onsubmit=async e=>{
      q('terms').open=false;form.querySelector('.extras').open=false;
      showReceipt(payload);
    }catch{result.textContent='We couldn’t confirm delivery. Retry with the same details or use email instead.'}
-   finally{clearTimeout(timer);enabled.forEach(el=>el.disabled=false);busy=false;q('send').textContent='Send inquiry';q('send').disabled=q('fallback').disabled=false;if(!q('page').hidden)result.scrollIntoView({block:'center'})}
+   finally{q('inquiry-loader').hidden=true;form.removeAttribute('aria-busy');clearTimeout(timer);enabled.forEach(el=>el.disabled=false);busy=false;q('send').textContent='Send inquiry';q('send').disabled=q('fallback').disabled=false;if(!q('page').hidden)result.scrollIntoView({block:'center'})}
    return;
  }
  const lines=[['Inquiry about',originTitle],['Name',get('fullName')],['Reply email',get('email')],['Country or region',q('client-country').selectedOptions[0].text],['Company',get('company')],['Website',get('website')],['Role',get('role')],['Services',data.getAll('interest').join(', ')],['Project',get('requirements')],['Budget',get('budget')&&get('budget')+' '+get('currency')],['Budget flexible',get('budgetFlexible')?'Yes':get('budget')?'No':''],['Timeline',get('timeline')],['30-minute consultation',get('meeting')],['Preferred contact',get('contactMethod')||'email'],['WhatsApp',get('whatsappNumber')&&get('whatsappCallingCode')+' '+get('whatsappNumber')],['Inquiry terms accepted','Yes']];

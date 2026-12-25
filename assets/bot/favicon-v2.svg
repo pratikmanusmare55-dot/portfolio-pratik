@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Pratik</title>
+  <circle cx="16" cy="16" r="16" fill="#449fff"/>
+  <circle cx="16" cy="16" r="14.25" fill="#090a0e"/>
+  <rect x="14" y="3" width="4" height="4" rx="1.1" fill="#249aff"/>
+  <path fill="white" d="M14 22h4v4q3 .4 5 2a14 14 0 0 1-14 0q2-1.6 5-2z"/>
+  <g transform="rotate(6 16 16)">
+    <rect x="5" y="8.5" width="22" height="15.5" rx="5" fill="white"/>
+    <path d="M10.5 12.7l4.4 3.5-4.4 3.6M18 19.3h4.4" fill="none" stroke="#08090c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

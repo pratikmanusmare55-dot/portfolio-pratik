@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="512" height="512"><title>Pratik • dark</title>
+
+<defs><clipPath id="disc"><circle cx="560" cy="560" r="560"/></clipPath></defs>
+<g clip-path="url(#disc)"><circle class="bg" cx="560" cy="560" r="560" fill="#fff"/>
+<g transform="translate(-67 -73)">
+<rect x="579" y="232" width="126" height="130" rx="34" fill="#0071e3"/>
+<g class="face" fill="#101116">
+<path d="M538 890L534 969Q370 980 301 1112L625 1350 949 1115Q872 984 692 970L696 899Z"/>
+<path d="M270 542Q216 520 207 586L198 632Q192 691 250 684ZM997 642Q1053 636 1039 705L1031 751Q1018 801 975 785Z"/>
+<path d="M452 395C340 381 301 437 281 566C237 835 249 865 515 906C875 962 924 949 957 741C1003 452 1013 463 452 395Z"/>
+</g>
+<path class="ink" d="M446 553L561 650 439 749M649 756L807 775" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="66"/></g>
+</g></svg>

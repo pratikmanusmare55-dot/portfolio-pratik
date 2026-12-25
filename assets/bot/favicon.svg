@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="512" height="512"><title>Pratik • website</title>
+<style>@media(prefers-color-scheme:dark){.bg{fill:#fff}.face{fill:#101116}.ink{stroke:white}}</style>
+<defs><clipPath id="disc"><circle cx="560" cy="560" r="560"/></clipPath></defs>
+<g clip-path="url(#disc)"><circle class="bg" cx="560" cy="560" r="560" fill="#060608"/>
+<rect x="455" y="62" width="210" height="164" rx="47" fill="#0085ff"/>
+<g transform="rotate(6 560 595)"><rect class="face" x="97" y="276" width="926" height="655" rx="193" fill="#fff"/>
+<path class="ink" d="M305 458L481 602 305 751M633 729H831" stroke="#000" stroke-width="117" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<path class="face" fill="#fff" d="M258 1140Q560 858 862 1140Z"/>
+</g></svg>

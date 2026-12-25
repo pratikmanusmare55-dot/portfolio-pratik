@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="67 73 1120 1120" width="32" height="32">
+<title>Pratik • Developer Bot</title>
+<style>@media (prefers-color-scheme:dark){.mark{fill:#fff}.prompt{stroke:#fff}.pixel{fill:#0071e3}}</style>
+<defs><mask id="cut" maskUnits="userSpaceOnUse" x="67" y="73" width="1120" height="1120" mask-type="luminance">
+<rect x="67" y="73" width="1120" height="1120" fill="white"/>
+<g fill="black"><path d="M538 890L534 969Q370 980 301 1112L625 1350 949 1115Q872 984 692 970L696 899Z"/><path d="M270 542Q216 520 207 586L198 632Q192 691 250 684ZM997 642Q1053 636 1039 705L1031 751Q1018 801 975 785Z"/><path d="M452 395C340 381 301 437 281 566C237 835 249 865 515 906C875 962 924 949 957 741C1003 452 1013 463 452 395Z"/></g>
+</mask></defs>
+<circle class="mark" cx="627" cy="633" r="560" fill="#101114" mask="url(#cut)"/>
+<rect class="pixel" x="574" y="222" width="136" height="138" rx="34" fill="#0085ff"/>
+<path class="prompt" d="M445 549L558 650 437 752M656 752L813 770" fill="none" stroke="#101114" stroke-linecap="round" stroke-linejoin="round" stroke-width="83"/>
+</svg>

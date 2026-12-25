@@ -93,6 +93,7 @@ html[data-theme=dark] .glass-mode .lens:after{opacity:.34}
 .glass-mode.flow .lens{background:linear-gradient(145deg,#fffe,#ffffffac);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 6px #24314435,inset 0 0 4px white}
 html[data-theme=dark] .glass-mode.flow .lens{background:#444448bd;border-color:#fffc;box-shadow:0 2px 5px #0007,inset 0 0 4px #fffa}
 .nav-shell .glass-mode.dragging{cursor:grabbing}.glass-mode.dragging .lens,.glass-mode.dragging .lens svg{transition:none}
+@media(min-width:851px){.nav-shell button.glass-mode{width:76px;margin-inline:9px}.glass-mode .well{height:32px}.glass-mode svg{width:14px;height:14px}}
 @media(max-width:850px){.nav-shell button.glass-mode{width:76px;height:44px}.glass-mode .well{height:32px}.glass-mode svg{width:14px;height:14px}}
 @media(max-width:700px){.nav-shell button.glass-mode{margin-left:auto;width:70px}.glass-mode .well{height:30px}.nav-shell .glass-mode+.menu-toggle{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.glass-mode .lens,.glass-mode .lens svg{transition:none!important}}

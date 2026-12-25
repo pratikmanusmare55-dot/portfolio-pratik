@@ -123,3 +123,8 @@ html[data-theme=dark] :is(.project-faq,.proof-links) a{color:#79bdff}
  .project-media a,.project-media,.project.visible,.hero-scene{transform:none!important;will-change:auto;filter:none!important}
  .project-media img,.detail-card img{width:100%;height:auto;display:block}
 }
+
+/* Hide decorative link arrows on phones, including landscape. */
+@media (max-width: 700px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .apple-action-arrow, .service-arrow { display: none; }
+}

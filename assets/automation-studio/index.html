@@ -59,10 +59,46 @@ main{width:98%}.app{font-size:2.23vw}.node{font-size:1em}
 .setting{margin:.6em 0;min-height:34px}.toggle{font-size:18px}.switches button{min-height:38px}
 #play:before{content:"";position:absolute;inset:-10px}
 }
+/* Keep labels aligned with their own tool, including in iOS Safari. */
+#panel .setup-row{display:grid;grid-template-columns:1.65em minmax(0,1fr);align-items:center;justify-content:start;gap:.82em;text-align:left;margin:.78em 0}
+.setup-row>svg{justify-self:center;display:block}
+.setup-row>div{line-height:1.32;overflow-wrap:anywhere}
+.setup-row small{margin-top:.16em}
+#brands span:nth-child(2) svg{filter:none;opacity:1}
+#brands span:nth-child(2) svg,.setup-row:nth-child(3) svg{overflow:visible}
+.control{align-items:stretch;gap:6px}
+.select-wrap{position:relative;flex:1;min-width:0;display:flex;align-items:stretch}
+.select-wrap:after{content:"";position:absolute;pointer-events:none;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);top:calc(50% - 5px);right:12px}
+#scenario{-webkit-appearance:none;appearance:none;width:100%;min-width:0;flex:none;padding:0 28px 0 9px;margin:0;outline:none;border:0;border-radius:6px;box-shadow:none;-webkit-tap-highlight-color:transparent}
+#scenario:focus{box-shadow:inset 0 0 0 1px var(--blue)}
+#scenario:focus:not(:focus-visible){box-shadow:none}
+#scenario:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
+#run{flex:none;white-space:nowrap;min-width:88px}
+.note svg{top:38px;left:74px;transform:rotate(-12deg);width:68px}
+@media(max-width:850px){
+.control{width:min(378px,94vw)}
+.note{top:-39px;right:5%;white-space:nowrap}
+.note svg{top:7px!important;left:-46px;width:41px;height:22px!important;transform:scaleX(-1) rotate(9deg)}
+h1{margin-bottom:54px}
+#scenario{font-size:16px;min-height:44px}
+#run{min-height:44px}
+}
+@media(max-width:600px){
+#panel .setup-row{grid-template-columns:24px minmax(0,1fr);gap:12px;margin:12px 0}
+#panel .setup-row>svg{width:23px;height:23px}
+#panel .setup-row>div{font-size:14px;font-weight:600}
+#panel .setup-row small{font-size:13px;font-weight:400;line-height:1.4}
+#brands{grid-template-columns:repeat(3,max-content);justify-content:space-evenly;row-gap:14px}
+#brands span{gap:.44em}
+.switches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.switches button{padding-inline:2px;min-height:42px}
+#run{padding-inline:12px}
+}
+@media(max-width:355px){#scenario{padding-left:5px;padding-right:20px}.select-wrap:after{right:7px}#run{padding-inline:7px;min-width:78px}}
 </style>
 <button id=mode aria-label="Toggle color theme">☾</button>
 <h1>See how a new inquiry moves from your website to your CRM<br> and gets a personal reply in seconds.</h1>
-<div class=control><div class=note>Watch it <br>in action!<svg viewBox="0 0 86 28" style="height:28px" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M3 4Q28 39 77 10 M58 8L78 10 66 23"/></svg></div><select id=scenario aria-label="Choose workflow"><option>Client onboarding</option><option>Lead follow-up</option><option>Weekly reporting</option></select><button id=run>Run demo ↗</button></div>
+<div class=control><div class=note>Watch it <br>in action!<svg viewBox="0 0 86 28" style="height:28px" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M3 4Q28 39 77 10 M58 8L78 10 66 23"/></svg></div><div class="select-wrap"><select id=scenario aria-label="Choose workflow"><option>Client onboarding</option><option>Lead follow-up</option><option>Weekly reporting</option></select></div><button id=run>Run demo</button></div>
 <p>Tools behind the automation</p><div id=brands></div>
 <main><div class=app>
 <div class=bar><div class=row><i class=lights></i> ◫　 ‹　 ›</div><div class=address>Pratik　/　Automation Studio</div><div>⇧　 ＋　 ❐</div></div>
@@ -78,7 +114,7 @@ main{width:98%}.app{font-size:2.23vw}.node{font-size:1em}
 <script>
 const $=id=>document.getElementById(id)
 const names=['Airtable','n8n','Make','Zapier','Google Sheets','Gmail','Google Forms']
-const art=['<path fill="#ffbd12" d="M1 9L16 2 31 9 16 16Z"/><path fill="#12aeeb" d="M17 18L31 11V24L17 31Z"/><path fill="#ef4364" d="M1 11L15 18V31L1 24Z"/>','<g stroke="#fa456d" stroke-width="2.4" fill="none"><path d="M6 16H13L19 8H26M13 16L19 24"/>'+[[4,16],[13,16],[20,8],[28,8],[20,24]].map(([x,y])=>'<circle fill="var(--paper)" cx="'+x+'" cy="'+y+'" r="3"/>').join('')+'</g>','<path fill="#9b20df" d="M0 24L9 5 15 8 6 27ZM10 25L18 5 24 7 16 27ZM25 5H31V27H25Z"/>','<path stroke="#ff5900" stroke-width="5" d="M16 1V31M1 16H31M5 5L27 27M27 5L5 27"/>','<path fill="#13a464" d="M5 1H20L28 9V31H5Z"/><path fill="none" stroke="white" stroke-width="1.5" d="M10 14H23V25H10ZM16 14V25M10 19H23"/>','<path stroke="#4687ef" stroke-width="5" d="M3 27V7"/><path stroke="#19a864" stroke-width="5" d="M29 27V7"/><path stroke="#ec493b" stroke-width="5" fill="none" d="M2 7L16 18 30 7"/>','<rect x="5" y="1" width="22" height="30" rx="3" fill="#8852d3"/><path stroke="white" stroke-width="2" d="M10 10H22M10 16H22M10 22H22"/>']
+const art=['<path fill="#ffbd12" d="M1 9L16 2 31 9 16 16Z"/><path fill="#12aeeb" d="M17 18L31 11V24L17 31Z"/><path fill="#ef4364" d="M1 11L15 18V31L1 24Z"/>','<g fill="#EA4B71" transform="translate(0 0) scale(1.333333)"><path d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></g>','<path fill="#9b20df" d="M0 24L9 5 15 8 6 27ZM10 25L18 5 24 7 16 27ZM25 5H31V27H25Z"/>','<path stroke="#ff5900" stroke-width="5" d="M16 1V31M1 16H31M5 5L27 27M27 5L5 27"/>','<path fill="#13a464" d="M5 1H20L28 9V31H5Z"/><path fill="none" stroke="white" stroke-width="1.5" d="M10 14H23V25H10ZM16 14V25M10 19H23"/>','<path stroke="#4687ef" stroke-width="5" d="M3 27V7"/><path stroke="#19a864" stroke-width="5" d="M29 27V7"/><path stroke="#ec493b" stroke-width="5" fill="none" d="M2 7L16 18 30 7"/>','<rect x="5" y="1" width="22" height="30" rx="3" fill="#8852d3"/><path stroke="white" stroke-width="2" d="M10 10H22M10 16H22M10 22H22"/>']
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 32 32">'+art[i]+'</svg>'
 $('brands').innerHTML=names.slice(0,6).map((n,i)=>'<span>'+icon(i)+n+'</span>').join('')
 $('tools').innerHTML=names.map((n,i)=>'<div class=tool>'+icon(i)+'<div><b>'+n+'</b><small>'+['Client records','Workflow routing','Connect apps','Trigger actions','Reporting','Send replies','Collect inquiries'][i]+'</small></div></div>').join('')
@@ -90,7 +126,7 @@ let showing=window===window.parent,step=0,paused=false,timer,view=1,opts=[true,t
 const switches=[...document.querySelectorAll('.switches button')]
 function panel(){
 switches.forEach((b,i)=>b.classList.toggle('active',i===view))
-$('panel').innerHTML=[ '<div class=line>Workflow setup</div>'+data.map(([i,n])=>'<div class=setting>'+icon(i)+'<div>'+names[i]+'<small>'+n+'</small></div></div>').join(''),
+$('panel').innerHTML=[ '<div class=line>Workflow setup</div>'+data.map(([i,n])=>'<div class="setting setup-row">'+icon(i)+'<div>'+names[i]+'<small>'+n+'</small></div></div>').join(''),
 '<div class=line>Run settings</div>'+['Auto replay','Second branch','Email delivery'].map((n,i)=>'<div class=setting>'+n+'<button class=toggle aria-label="'+n+'" aria-pressed="'+opts[i]+'" onclick="toggle('+i+')"></button></div>').join('')+'<div class=line>Data source</div><div class=tool>Sample records</div><small>All actions run locally in this preview.</small>',
 '<div class=line>Execution history</div>'][view]+'<div class=line>Current run</div><div id=log></div>'
 logRun()

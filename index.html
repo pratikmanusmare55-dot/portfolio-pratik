@@ -25,7 +25,188 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/bot/cutout-dark-32.png?v=5"><link rel="apple-touch-icon" sizes="180x180" href="assets/bot/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest?v=bot1">
   <link rel="stylesheet" href="./styles.css?v=4.5">
   <script src="./script.js?v=4.5" defer></script>
-<style id="expertise-layout-v26">#expertise.expertise-fullbleed{display:block;width:100%;max-width:none;margin:0;padding:118px 0;background:#f5f5f7;border:0;box-shadow:none;clip-path:none;overflow:visible}#expertise .expertise-inner{background:transparent}#expertise .service-card{background:#fff}@media(max-width:700px){#expertise.expertise-fullbleed{padding:82px 0}}</style><style>.nav-shell .theme-toggle{display:none!important}</style><style id="stack-marquee-css">.stack-marquee{padding:32px 0 22px;overflow:hidden}.stack-heading{text-align:center;color:var(--muted);font-size:13px;margin-bottom:28px}.stack-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.stack-track{display:flex;width:max-content;animation:stack-scroll 34s linear infinite}.stack-group{display:flex;align-items:center;gap:55px;padding-right:55px;flex:none}.stack-brand{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:23px;font-weight:600;letter-spacing:-.7px;color:var(--ink-2)}.stack-brand img{width:38px;height:38px;object-fit:contain}.stack-brand img[hidden]{display:none}.stack-window:hover .stack-track,.stack-window:focus .stack-track{animation-play-state:paused}.stack-legal{text-align:center;color:var(--muted);font-size:11px;margin:24px 18px 0}@keyframes stack-scroll{to{transform:translateX(-50%)}}@media(max-width:700px){.stack-brand{font-size:19px}.stack-brand img{width:30px;height:30px}.stack-group{gap:36px;padding-right:36px}}@media(prefers-reduced-motion:reduce){.stack-track{animation:none}.stack-window{overflow-x:auto;mask-image:none}.stack-group[aria-hidden=true]{display:none}}</style><style>@media(max-width:700px){#dashboard-preview.hero-scene{width:calc(100% - 16px);max-width:none;padding-inline:0;margin-inline:auto}}</style></head>
+<style id="expertise-layout-v26">#expertise.expertise-fullbleed{display:block;width:100%;max-width:none;margin:0;padding:118px 0;background:#f5f5f7;border:0;box-shadow:none;clip-path:none;overflow:visible}#expertise .expertise-inner{background:transparent}#expertise .service-card{background:#fff}@media(max-width:700px){#expertise.expertise-fullbleed{padding:82px 0}}</style><style>.nav-shell .theme-toggle{display:none!important}</style><style id="stack-marquee-css">.stack-marquee{padding:32px 0 22px;overflow:hidden}.stack-heading{text-align:center;color:var(--muted);font-size:13px;margin-bottom:28px}.stack-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.stack-track{display:flex;width:max-content;animation:stack-scroll 34s linear infinite}.stack-group{display:flex;align-items:center;gap:55px;padding-right:55px;flex:none}.stack-brand{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:23px;font-weight:600;letter-spacing:-.7px;color:var(--ink-2)}.stack-brand img{width:38px;height:38px;object-fit:contain}.stack-brand img[hidden]{display:none}.stack-window:hover .stack-track,.stack-window:focus .stack-track{animation-play-state:paused}.stack-legal{text-align:center;color:var(--muted);font-size:11px;margin:24px 18px 0}@keyframes stack-scroll{to{transform:translateX(-50%)}}@media(max-width:700px){.stack-brand{font-size:19px}.stack-brand img{width:30px;height:30px}.stack-group{gap:36px;padding-right:36px}}@media(prefers-reduced-motion:reduce){.stack-track{animation:none}.stack-window{overflow-x:auto;mask-image:none}.stack-group[aria-hidden=true]{display:none}}</style><style>@media(max-width:700px){#dashboard-preview.hero-scene{width:calc(100% - 16px);max-width:none;padding-inline:0;margin-inline:auto}}</style><style>
+
+#packages{--bg:#f5f5f7;--paper:#fff;--ink:#1d1d1f;--ink-2:#313131;--muted:#6e6e73;--blue:#0071e3;--blue-dark:#005ec7;--line:rgba(0,0,0,.10);--easing:cubic-bezier(.2,.65,.25,1);--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+html[data-theme=dark] #packages{color-scheme:dark;--paper:#101011;--bg:#18181a;--ink:#f5f5f7;--ink-2:#e4e4e7;--muted:#a1a1a8;--blue:#2997ff;--blue-dark:#76baff;--line:#ffffff20}
+#packages *{box-sizing:border-box}
+#packages{scroll-behavior:smooth;scroll-padding-top:80px}
+#packages{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.02em}
+#packages button,#packages a,#packages summary{color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#packages button{border:0;background:transparent}
+#packages a:focus-visible,#packages button:focus-visible,#packages summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#packages header{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
+#packages .wrap{width:min(1160px,100% - 48px);margin:auto}
+#packages .row,#packages nav,#packages .person,#packages .rating,#packages .tabs,#packages .brand,#packages .pill,#packages .fast{display:flex;align-items:center}
+#packages .row{justify-content:space-between;gap:18px}
+#packages header .row{height:68px}
+#packages nav{gap:34px;font-size:14px;font-weight:500}
+#packages nav a:hover,#packages .link:hover{color:var(--blue)}
+#packages .brand{gap:9px;font-size:20px;letter-spacing:-1px;font-weight:650}
+#packages .brand img{width:36px}
+#packages [data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}
+#packages #theme{height:40px;width:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+#packages #theme svg{stroke:currentColor;stroke-width:1.7;stroke-linecap:round;fill:none;width:20px}
+#packages .sun,#packages [data-theme=dark] .moon{display:none}
+#packages [data-theme=dark] .sun{display:block}
+#packages section{background:var(--paper);border-radius:36px;margin:14px auto;padding:76px 0;transition:background .3s}
+#packages .package-wrap{margin:0 auto;width:min(1480px,100% - 24px)}
+#packages .review-title,#packages h2,#packages h3,#packages p,#packages blockquote{margin:0}
+#packages .review-title,#packages h2{font-size:clamp(40px,4.4vw,64px);font-weight:600;letter-spacing:-.065em;line-height:1.04;text-wrap:balance}
+#packages .review-title{margin:22px auto 16px}
+#packages .package-label{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);padding:7px 13px;border-radius:8px;box-shadow:0 4px 12px #18182509;font-size:14px;font-weight:500}
+#packages .package-label:before{content:'';height:6px;width:6px;background:var(--blue);border-radius:50%}
+#packages .center{text-align:center}
+#packages .muted,#packages .sub{color:var(--muted)}
+#packages .sub{font-size:17px}
+#packages .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:42px}
+#packages .stack{display:flex;flex-direction:column;gap:18px}
+#packages .review,#packages .summary,#packages .plan{padding:25px;border-radius:23px;background:var(--paper);border:1px solid var(--line);box-shadow:0 5px 20px #15264c06;transition:transform .28s,box-shadow .28s}
+#packages .review{flex:1;display:flex;flex-direction:column}
+#packages .person{gap:12px}
+#packages .avatar{display:grid;place-items:center;width:43px;height:43px;font-size:20px;font-weight:550;color:#91274c;background:#fbd6e5;border-radius:50%;flex:none}
+#packages .person b{display:block;font-size:16px;letter-spacing:-.03em}
+#packages .meta{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:7px}
+#packages .de{display:inline-block;width:17px;height:12px;border-radius:2px;background:linear-gradient(#141414 33%,#df1f31 33% 66%,#ffce18 66%)}
+#packages .rating{gap:9px;font-weight:600;font-size:14px;margin:20px 0 12px}
+#packages .stars{display:inline-flex;gap:3px;color:#f2a31b}
+#packages .stars svg{width:17px;fill:currentColor}
+#packages blockquote{font-size:17px;line-height:1.46;letter-spacing:-.027em;color:var(--ink-2)}
+#packages .duration{margin-top:auto;padding-top:20px;font-size:13px;color:var(--muted)}
+#packages .mainReview{background:linear-gradient(160deg,#0071e310,transparent 78%);border-color:#0071e341;padding:29px}
+#packages .mainReview blockquote{font-size:clamp(18px,1.48vw,21px);line-height:1.42;color:var(--ink)}
+#packages .mainReview .duration{color:var(--blue);font-weight:500}
+#packages .summary{display:flex;flex-direction:column;align-items:flex-start;gap:15px;background:var(--bg);border-color:transparent}
+#packages .summary b{font-size:42px;line-height:1;letter-spacing:-.065em}
+#packages .summary .rating{margin:0}
+#packages .summary p{font-size:15px;color:var(--muted)}
+#packages .link{font-weight:550;color:var(--blue-dark);font-size:15px}
+#packages .link:hover{text-decoration:underline}
+#packages .samples{margin:24px auto 0;text-align:center}
+#packages .samples summary{display:inline-block;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;padding:8px}
+#packages .samples .grid{grid-template-columns:repeat(2,1fr);margin-top:20px;text-align:left}
+#packages .samples .avatar{background:#dae7ff;color:#19438b}
+#packages .samples p{margin-top:12px}
+#packages #pricing h2,#packages #faq h2{margin-top:26px}
+#packages .lead{align-items:flex-end}
+#packages .tabs{padding:5px;border-radius:100px;background:var(--bg);flex:none}
+#packages .tabs button{min-height:44px;padding:0 24px;font-size:15px;font-weight:550;border-radius:30px;color:var(--muted)}
+#packages .tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 2px 9px #0001}
+#packages .tabs svg{width:20px;vertical-align:middle;margin-right:8px}
+#packages .plan{padding:10px;display:flex;flex-direction:column;animation:p55-arrive .45s var(--easing) backwards}
+#packages .plan:nth-child(2){animation-delay:.04s}
+#packages .plan:nth-child(3){animation-delay:.08s}
+#packages .cost{background:var(--bg);padding:22px;border-radius:16px}
+#packages .cost span{display:inline-block;padding:5px 11px;border-radius:7px;background:var(--paper);font-weight:550;font-size:14px}
+#packages .cost b{font-size:clamp(30px,3vw,41px);line-height:1.2;letter-spacing:-.055em;display:inline-block;margin:19px 6px 0 0}
+#packages .cost small{font-size:14px;color:var(--muted)}
+#packages .plan:last-child .cost{background:radial-gradient(ellipse at 92% 0,#007891,transparent 70%),radial-gradient(ellipse at 0 0,#7155df,transparent 85%),linear-gradient(135deg,#423593,#101256);color:#fff}
+#packages .plan:last-child .cost small{color:#ffffffda}
+#packages .plan:last-child .cost span{background:#fff;color:#161622}
+#packages .inside{padding:22px 15px 12px;display:flex;flex-direction:column;flex:1}
+#packages .inside h3{font-size:20px;letter-spacing:-.04em;font-weight:600}
+#packages .inside p{color:var(--muted);font-size:15px;margin-top:7px;min-height:4.5em}
+#packages .inside ul{list-style:none;border-top:1px solid var(--line);padding:16px 0 0;margin:18px 0}
+#packages .inside li{display:flex;gap:10px;font-size:15px;margin:7px 0}
+#packages .inside li:before{content:'✓';color:var(--blue);font-weight:600}
+#packages .fast{gap:9px;font-size:14px;min-height:48px;margin-top:auto;cursor:pointer;border-top:1px solid var(--line)}
+#packages input{width:17px;height:17px;margin:0;accent-color:var(--blue)}
+#packages .pill{border-radius:40px;justify-content:center;font-size:15px;font-weight:550;min-height:48px;background:var(--ink);color:var(--paper);padding:10px 22px;transition:background .25s,color .25s}
+#packages .plan .pill{margin:2px 5px 5px}
+#packages .pill:hover{background:#0071e3;color:white}
+#packages .note{font-size:14px;color:var(--muted);margin-top:22px;text-align:center}
+#packages .faq{display:grid;grid-template-columns: .85fr 1.15fr;gap:7%}
+#packages .faq .sub{margin-top:53px;font-size:16px}
+#packages .faq .pill{margin-top:16px;width:fit-content}
+#packages .qs{display:grid;gap:10px;align-content:start}
+#packages .qs details{border-radius:29px;border:1px solid var(--line)}
+#packages summary{list-style:none}
+#packages summary::-webkit-details-marker{display:none}
+#packages .qs summary{padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:550;line-height:1.3}
+#packages .qs summary:after{content:'+';font-size:22px;font-weight:400;line-height:1;transition:transform .25s}
+#packages .qs details[open] summary:after{transform:rotate(45deg)}
+#packages .qs details[open]{background:var(--bg)}
+#packages .qs p{color:var(--ink-2);padding:0 26px 23px;font-size:16px;animation:p55-arrive .3s}
+#packages .qs a{color:var(--blue-dark);text-decoration:underline}
+@keyframes p55-arrive{from{opacity:0;transform:translateY(7px)}}@media(hover:hover) and (pointer:fine){
+#packages .review:hover,#packages .plan:hover{transform:translateY(-4px);box-shadow:0 12px 34px #122c6112}}
+@media(max-width:1000px){
+#packages .grid,#packages .stack{gap:10px}
+#packages .review,#packages .summary{padding:17px}
+#packages .inside{padding:18px 9px 10px}
+#packages .cost{padding:16px}
+#packages .inside p{min-height:6em}
+#packages .faq{gap:4%}
+#packages .wrap{width:calc(100% - 34px)}
+#packages .tabs button{padding:0 14px}}
+@media(max-width:800px){
+#packages .grid,#packages .samples .grid,#packages .faq{grid-template-columns:1fr;gap:14px}
+#packages .mainReview{order:-1}
+#packages .stack{gap:14px}
+#packages .wrap{max-width:540px}
+#packages section{padding:44px 0;border-radius:25px;margin:9px auto}
+#packages .package-wrap{width:calc(100% - 14px)}
+#packages .review,#packages .summary{padding:22px}
+#packages .grid{margin-top:28px}
+#packages .lead{align-items:flex-start;flex-direction:column;gap:24px}
+#packages .tabs{width:100%}
+#packages .tabs button{flex:1}
+#packages .inside{padding:18px 14px 10px}
+#packages .inside p{min-height:auto}
+#packages .faq .sub{margin-top:24px}
+#packages .qs{margin-top:16px}
+#packages .qs summary{font-size:15px;padding:17px 18px}
+#packages .qs p{padding:0 18px 18px}
+#packages .cost{padding:20px}
+#packages .cost b{font-size:36px}
+#packages nav{gap:18px}
+#packages .brand span{display:none}
+#packages .sub{font-size:16px}
+#packages .summary{gap:10px}
+#packages header .row{height:60px}
+#packages #theme{width:36px;height:36px}
+#packages .brand img{width:32px}
+#packages .row{gap:12px}
+#packages .label{font-size:13px}
+#packages .review-title,#packages h2{font-size:clamp(33px,8.8vw,46px)}
+#packages .mainReview blockquote{font-size:17px}}
+@media(max-width:374px){
+#packages nav{gap:12px;font-size:13px}
+#packages .tabs button{padding:0 5px}
+#packages .review,#packages .summary{padding:17px}
+#packages .inside{padding-inline:8px}
+#packages .fast{font-size:13px}}
+@media(prefers-reduced-motion:reduce){
+#packages *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#packages .tools{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#packages .fx{display:flex;gap:6px;align-items:center;min-height:40px;position:relative;font-size:14px;color:var(--muted);padding:0 6px}
+#packages .fx:hover,#packages .fx:focus-within{color:var(--ink)}
+#packages .fx svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none}
+#packages .fx select{appearance:none;-webkit-appearance:none;position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+#packages .fx:focus-within{outline:2px solid var(--blue);border-radius:12px}
+#packages .fx b{font-weight:550;color:var(--ink)}
+#packages .note a{text-decoration:underline;text-underline-offset:3px}
+#packages .plan,#packages .cost,#packages .inside{min-width:0;overflow-wrap:anywhere}
+#packages .cost b[data-long]{font-size:clamp(19px,2.12vw,29px)}
+#packages .cost small{white-space:nowrap}
+#packages .fast input{flex:none}
+#packages .client{border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;gap:10px;align-items:center;margin-top:2px;color:var(--ink);font-size:16px;font-weight:600}
+#packages .client .avatar{background:#e0eaff;color:#25568e;width:38px;height:38px;font-size:17px}
+#packages .client small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+#packages .summary{gap:11px}
+@media(max-width:800px){
+#packages .tools{width:100%;gap:1px}
+#packages .lead{gap:8px}}
+
+#packages{display:flow-root}#packages .client{border-color:color-mix(in srgb,var(--blue) 35%,var(--line));background:color-mix(in srgb,var(--blue) 5%,var(--paper))}#packages .client .avatar{flex-shrink:0}#packages .client small{margin-top:3px}#packages .review{min-width:0}#packages .rating svg{max-width:none}#packages dialog{margin:auto}
+#packages dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:30px;width:min(440px,92vw)}
+#packages dialog::backdrop{background:#080d1a88;backdrop-filter:blur(5px)}
+#packages dialog form{float:right}
+#packages dialog button{font-size:23px}
+#packages dialog h3{margin:22px 0 6px;font-size:26px;line-height:1.15;letter-spacing:-.04em}
+#packages dialog p{margin:12px 0 22px;font-size:15px}
+#packages{display:flow-root}#packages .credits{justify-content:flex-start;padding:0 0 24px}#packages .credits b{display:inline-flex;align-items:center;gap:8px}#packages .credits b:first-of-type{color:var(--blue-dark)}#packages .credits svg,#packages .credits i{width:19px;height:13px;border-radius:2px}#packages .credits span{text-align:left}#packages .credits b:last-child{color:var(--ink-2)}#packages dialog{margin:auto}#packages .rating svg{max-width:none}#packages .package-label{color:var(--ink)}</style>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
@@ -129,15 +310,74 @@
       </div>
     </section>
 
-    <section id="faq" class="project-faq container" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Before we start</h2>
+    <div id="packages"><div class="package-wrap">
+<section id="reviews"><div class="wrap">
+<div class="center"><span class="package-label">Fiverr reviews</span><h2 class="review-title">In my client’s words.</h2><p class="sub">Four projects with one returning client in Germany.</p></div>
+<div class="grid" id="wall"></div>
+
+</div></section>
+<section id="pricing"><div class="wrap">
+<div class="row lead"><div><span class="package-label">Fiverr pricing</span><h2>Choose a package<br>for your project.</h2></div>
+<div class="tools"><label class="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12H22"/></svg>Currency <b id="current">USD</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg><select id="currency" aria-label="Display currency"></select></label><div class="tabs" role="group" aria-label="Choose a service">
+<button aria-pressed="true"><svg viewBox="0 0 40 40"><rect x="12" y="3" width="26" height="34" rx="3" fill="#19985e"/><path fill="#085632" d="M12 21H38V34Q38 37 35 37H12Z"/><rect x="1" y="9" width="23" height="23" rx="3" fill="#107448"/><path d="M8 14L17 27M17 14L8 27" stroke="white" stroke-width="3"/></svg>Excel</button>
+<button aria-pressed="false"><svg viewBox="0 0 40 40"><path fill="#ffb800" d="M1 10L20 3L39 10L20 18Z"/><path fill="#18bfff" d="M22 21L39 14V30L22 37Z"/><path fill="#f82b60" d="M1 14L18 21V37L1 30Z"/></svg>Airtable</button></div></div></div>
+<div class="grid" id="plans"></div>
+<p class="note"><span id="fxnote" aria-live="polite"></span> Confirm the final price on Fiverr. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a></p></div></section>
+<section id="faq"><div class="wrap faq"><div><span class="package-label">FAQs</span><h2>Frequently<br>asked questions.</h2><p class="sub">Still have questions about your project?</p><a class="pill" target="_blank" rel="noopener" href="./inquiry.html#form">Contact me</a></div><div class="qs">
+
       <details><summary>What should I send?</summary><p>Describe a task you repeat, the tools you use and what you want to happen instead. Leave out passwords and private client data.</p></details>
       <details><summary>How much will it cost?</summary><p>Pricing depends on the number of tools, the state of your data and the steps to automate. Share a budget if you have one. We’ll agree on scope and price before work starts.</p></details>
       <details><summary>When can my project be ready?</summary><p>Choose a preferred timeline in the inquiry. I’ll review the integrations and testing needed before confirming a delivery date.</p></details>
-      <details><summary>Can we talk through the project?</summary><p>Choose Yes for a 30-minute consultation in the <a href="inquiry.html#form">inquiry form</a>. Submit your inquiry and I’ll follow up to arrange a time. A request doesn’t reserve a slot.</p></details>
+      <details><summary>Can we talk through the project?</summary><p>Choose Yes for a 30-minute consultation in the <a target="_blank" rel="noopener" href="./inquiry.html#form">inquiry form</a>. Submit your inquiry and I’ll follow up to arrange a time. A request doesn’t reserve a slot.</p></details>
       <details><summary>What happens after delivery?</summary><p>We’ll check the workflow against the agreed requirements. If you need training, maintenance or ongoing support, include it in your brief so we can scope it up front.</p></details>
       <details><summary>Where can I check your work?</summary><p>The portfolio shows concept projects. For feedback on paid orders, visit my <a href="https://www.fiverr.com/s/qb5Wory" target="_blank" rel="noopener noreferrer">Fiverr profile</a>.</p></details>
-    </section>
+    
+</div></div></section><dialog id="order" aria-labelledby="orderTitle"><form method="dialog"><button aria-label="Close">×</button></form><span class="package-label">Fiverr package</span><h3 id="orderTitle"></h3><b id="total"></b><p id="breakdown" class="muted"></p><p>Select this package on my Fiverr profile to confirm availability and place an order.</p><a class="pill" href="https://www.fiverr.com/s/qb5Wory" target="_blank" rel="noopener">View Fiverr profile</a></dialog></div></div>
+<script>(()=>{
+const root=document.getElementById('packages'), $=id=>root.querySelector('#'+id)
+
+function rating(score){
+const shape='<path d="M10 0L13 6.5L20 7.5L15 12.6L16.2 20L10 16.4L3.8 20L5 12.6L0 7.5L7 6.5Z"/>'
+let icons=''
+for(let i=0;i<5;i++){const filled=Math.max(0,Math.min(1,score-i));icons+='<svg viewBox="0 0 20 20"><g fill="#96969e" opacity=".35">'+shape+'</g><svg width="'+(20*filled)+'" height="20" overflow="hidden" style="width:'+20*filled+'px">'+shape+'</svg></svg>'}
+return '<div class="rating" aria-label="'+score+' out of 5 stars"><span class="stars" aria-hidden="true">'+icons+'</span>'+score.toFixed(1)+'</div>'}
+const profile='https://www.fiverr.com/s/qb5Wory'
+const stars=rating(5)
+function review(quote,info,main=false,name='shopmanufaktur',country='Germany',score=5){return '<article class="review '+(main?'mainReview':'')+'"><div class="person"><span class="avatar">'+name[0].toUpperCase()+'</span><div><b>'+name+'</b><div class="meta">'+(country==='Germany'?'<i class="de"></i>':'')+country+'</div></div></div>'+rating(score)+'<blockquote>“'+quote+'”</blockquote><div class="duration">'+info+'</div></article>'}
+$('wall').innerHTML='<div class="stack">'+review('Once again, thank you. Outstanding experience.','Project duration · 3 weeks')+review('Once again, alway overdelivering. Thank you for this outstanding work!','Project duration · 3 days')+'</div>'+review('Working with him has been a great experience. He is highly skilled, professional, and always willing to go the extra mile to find solutions to complex problems. Communication was excellent throughout the project, and he invested a lot of time and effort to help us achieve our goals. Thank you for your dedication and professionalism. Highly recommended.','Project duration · 1 day · Ongoing collaboration',true)+'<div class="stack">'+review("This project was a huge success! One ob my best experiences so far. Couldn\'t be better.",'Project duration · 3 weeks')+'<div class="summary"><b>5.0 / 5</b>'+stars+'<p>Average across these four reviews from shopmanufaktur.</p><a class="link" href="'+profile+'" target="_blank" rel="noopener">View Fiverr profile</a></div><div class="client"><span class="avatar">S</span><div><svg width="20" height="14" style="display:inline-block;vertical-align:middle;margin-right:7px;border-radius:2px" role="img" aria-label="United States" viewBox="0 0 39 26"><path fill="#fff" d="M0 0h39v26H0z"/><path stroke="#b31942" stroke-width="2" d="M0 1h39M0 5h39M0 9h39M0 13h39M0 17h39M0 21h39M0 25h39"/><path fill="#0a3161" d="M0 0h18v14H0z"/><path fill="white" d="M1.5 0.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM4.5 0.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM7.5 0.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM10.5 0.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM13.5 0.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM16.5 0.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM3 1.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM6 1.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM9 1.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM12 1.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM15 1.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM1.5 3.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM4.5 3.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM7.5 3.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM10.5 3.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM13.5 3.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM16.5 3.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM3 4.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM6 4.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM9 4.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM12 4.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM15 4.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM1.5 6.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM4.5 6.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM7.5 6.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM10.5 6.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM13.5 6.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM16.5 6.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM3 7.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM6 7.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM9 7.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM12 7.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM15 7.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM1.5 9.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM4.5 9.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM7.5 9.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM10.5 9.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM13.5 9.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM16.5 9.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM3 10.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM6 10.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM9 10.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM12 10.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM15 10.9l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM1.5 12.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM4.5 12.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM7.5 12.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM10.5 12.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM13.5 12.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45zM16.5 12.4l.15 .4h.45l-.36 .29 .14 .44-.38-.25-.38 .25 .14-.44-.36-.29h.45z"/></svg>samwethebench<small>Project completed</small></div></div></div>'
+const packages=[
+[['Quick Clean Excel',1463,100,3,1,0,0,'Remove errors, duplicate entries and unnecessary data from your Excel file.'],['Star Excel Fix',1950,3000,3,2,1,975,'Correct errors and organize your worksheets with consistent formatting.'],['Ultimate Excel',2925,5000,5,3,1,1463,'Clean and format your data, then build pivot tables, dashboards and automations.']],
+[['Formula Fix & Setup',1950,100,2,2,1,488,'Fix Airtable formulas and set up clean fields, views and basic links.'],['Airtable Base + Automation',7312,200,3,3,2,975,'Build up to five linked tables with clean data, views and basic automations.'],['Full Workflow Automation',12186,300,'Unlimited',7,4,1950,'Build an Airtable system with advanced linking, dashboards and multi-step automations.']]]
+const fxRates={"USD":1,"AED":3.6725,"AFN":66.966216,"ALL":83.837167,"AMD":356.953418,"ANG":1.79,"AOA":927.339221,"ARS":1629.9277,"AUD":1.534458,"AWG":1.79,"AZN":1.698795,"BAM":1.827269,"BBD":2,"BDT":124.965299,"BGN":1.827269,"BHD":0.376,"BIF":3013.431961,"BMD":1,"BND":1.299117,"BOB":11.673301,"BRL":5.648479,"BSD":1,"BTN":92.954554,"BWP":14.624623,"BYN":3.003267,"BZD":2,"CAD":1.434995,"CDF":2289.265007,"CHF":0.863205,"CLF":0.025639,"CLP":1013.416145,"CNH":6.682149,"CNY":6.6887,"COP":3423.625829,"CRC":443.025141,"CUP":24,"CVE":103.017059,"CZK":22.889124,"DJF":177.721,"DKK":6.990418,"DOP":60.715806,"DZD":140.042076,"EGP":53.884546,"ERN":15,"ETB":161.25747,"EUR":0.934272,"FJD":2.319346,"FKP":0.782334,"FOK":6.990416,"GBP":0.782334,"GEL":2.585852,"GGP":0.782334,"GHS":12.054025,"GIP":0.782334,"GMD":74.805493,"GNF":8933.035032,"GTQ":7.646443,"GYD":209.535077,"HKD":7.838094,"HNL":26.818849,"HRK":7.039242,"HTG":131.223617,"HUF":341.901387,"IDR":18428.689482,"ILS":3.30054,"IMP":0.782334,"INR":92.954692,"IQD":1513.827424,"IRR":2011399.717736,"ISK":126.960398,"JEP":0.782334,"JMD":158.197825,"JOD":0.709,"JPY":161.934861,"KES":129.956444,"KGS":87.452065,"KHR":4077.921387,"KID":1.534457,"KMF":459.629715,"KRW":1334.691173,"KWD":0.311477,"KYD":0.833333,"KZT":458.741673,"LAK":22442.331337,"LBP":89500,"LKR":333.162209,"LRD":160.9382,"LSL":17.735568,"LYD":6.545295,"MAD":10.287839,"MDL":18.692543,"MGA":4623.769148,"MKD":57.34266,"MMK":2096.223048,"MNT":3612.405278,"MOP":8.073237,"MRU":41.057769,"MUR":47.403835,"MVR":15.429581,"MWK":1740.692211,"MXN":19.881291,"MYR":4.158757,"MZN":63.838314,"NAD":17.735568,"NGN":1395.704649,"NIO":36.762782,"NOK":9.948541,"NPR":148.727287,"NZD":1.854901,"OMR":0.384497,"PAB":1,"PEN":3.486566,"PGK":4.521403,"PHP":64.113364,"PKR":276.536167,"PLN":4.134797,"PYG":6184.227101,"QAR":3.64,"RON":5.000618,"RSD":110.103038,"RUB":82.397655,"RWF":1482.234868,"SAR":3.75,"SBD":8.207829,"SCR":14.53578,"SDG":511.719211,"SEK":10.495358,"SGD":1.299118,"SHP":0.782334,"SLE":23.458501,"SLL":23458.500526,"SOS":571.207131,"SRD":37.34697,"SSP":6165.85086,"STN":22.889565,"SYP":121.633992,"SZL":17.735568,"THB":33.898845,"TJS":9.257649,"TMT":3.499658,"TND":3.106803,"TOP":2.435584,"TRY":51.615627,"TTD":6.767107,"TVD":1.534457,"TWD":33.032038,"TZS":2799.1731,"UAH":44.974172,"UGX":4277.002676,"UYU":41.379118,"UZS":12047.400238,"VES":949.2226,"VND":25987.812739,"VUV":122.760622,"WST":2.838805,"XAF":612.83962,"XCD":2.7,"XCG":1.79,"XDR":0.753172,"XOF":612.83962,"XPF":111.488066,"YER":236.186704,"ZAR":17.73559,"ZMW":22.641196,"ZWG":26.3563,"ZWL":26.3563}
+const currency=$('currency'),common=['USD','INR','EUR','GBP','CAD','AUD','AED','SGD','JPY','CHF','NZD','SAR']
+let selected='USD',activeTab=0
+try{let prior=localStorage.getItem('pratik-currency');if(Object.hasOwn(fxRates,prior))selected=prior}catch{}
+const names=typeof Intl.DisplayNames==='function'?new Intl.DisplayNames(['en'],{type:'currency'}):null
+for(const [label,codes] of [['Popular currencies',common],['Other currencies',Object.keys(fxRates).filter(c=>!common.includes(c)).sort()]]){
+const group=document.createElement('optgroup');group.label=label
+for(const c of codes){if(!fxRates[c])continue;group.append(new Option(c+(names?' · '+names.of(c):''),c))}
+currency.append(group)}
+currency.value=selected
+currency.onchange=()=>{selected=currency.value;try{localStorage.setItem('pratik-currency',selected)}catch{}render(activeTab)}
+function money(n){let value=n*fxRates[selected]/fxRates.INR
+return new Intl.NumberFormat(selected==='INR'?'en-IN':'en-US',{style:'currency',currency:selected,minimumFractionDigits:selected==='INR'||value>=1000?0:2,maximumFractionDigits:selected==='INR'||value>=1000?0:2}).format(value)}
+const days=n=>n+' day'+(n===1?'':'s'),buttons=[...root.querySelectorAll('.tabs button')],saved=[new Set(),new Set()]
+function render(k){
+activeTab=k;$('current').textContent=selected;$('fxnote').textContent=selected==='INR'?'Prices in INR per project.':'Estimated '+selected+' prices converted from INR at 25 Dec 2026 rates.'
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('plans').replaceChildren()
+packages[k].forEach(([name,base,items,revisions,normal,fast,extra,desc],i)=>{
+const card=document.createElement('article');card.className='plan'
+let list=k?['Data standardization','Data cleaning']:['Data correction','Duplicate removal','Data formatting']
+list.push(items.toLocaleString('en-IN')+(k?' items':' items cleaned'),revisions+' revisions')
+card.innerHTML='<div class="cost"><span>'+['Basic','Standard','Premium'][i]+'</span><div><b aria-live="polite"></b><small>/ project</small></div></div><div class="inside"><h3>'+name+'</h3><p>'+desc+'</p><ul>'+list.map(item=>'<li>'+item+'</li>').join('')+'<li class="time"></li></ul>'+(fast?'<label class="fast"><input type="checkbox">Fast delivery · '+days(fast)+' (+'+money(extra)+')</label>':'<div class="fast muted">Fastest delivery included</div>')+'</div><button class="pill">View package</button>'
+let input=card.querySelector('input')
+function update(){let active=saved[k].has(i);const price=card.querySelector('.cost b');price.textContent=money(base+(active?extra:0));price.toggleAttribute('data-long',price.textContent.length>9);card.querySelector('.time').textContent=days(active?fast:normal)+' delivery'}
+if(input){input.checked=saved[k].has(i);input.onchange=()=>{if(input.checked)saved[k].add(i);else saved[k].delete(i);update()}}
+update();card.querySelector('button').onclick=()=>{let active=saved[k].has(i);$('orderTitle').textContent=name;$('total').textContent=money(base+(active?extra:0))+' · '+days(active?fast:normal)+' delivery';$('breakdown').textContent=money(base)+' base price'+(active?' + '+money(extra)+' fast delivery':'')+' · '+revisions+' revisions';$('order').showModal()};$('plans').appendChild(card)
+})}
+buttons.forEach((b,k)=>b.onclick=()=>render(k));render(0)
+root.querySelectorAll('.qs details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)root.querySelectorAll('.qs details').forEach(o=>{if(o!==d)o.open=false})}))
+})()</script>
 
     <section class="contact-section section" id="contact" aria-labelledby="contact-title">
       <div class="contact-glow" aria-hidden="true"></div>

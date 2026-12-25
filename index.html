@@ -53,7 +53,7 @@ html[data-theme=dark] #packages{color-scheme:dark;--paper:#101011;--bg:#18181a;-
 #packages .package-wrap{margin:0 auto;width:min(1480px,100% - 24px)}
 #packages .review-title,#packages h2,#packages h3,#packages p,#packages blockquote{margin:0}
 #packages .review-title,#packages h2{font-size:clamp(40px,4.4vw,64px);font-weight:600;letter-spacing:-.065em;line-height:1.04;text-wrap:balance}
-#packages .review-title{margin:22px auto 16px}
+#packages .review-title{margin:0 auto 16px}
 #packages .package-label{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);padding:7px 13px;border-radius:8px;box-shadow:0 4px 12px #18182509;font-size:14px;font-weight:500}
 #packages .package-label:before{content:'';height:6px;width:6px;background:var(--blue);border-radius:50%}
 #packages .center{text-align:center}
@@ -87,7 +87,7 @@ html[data-theme=dark] #packages{color-scheme:dark;--paper:#101011;--bg:#18181a;-
 #packages .samples .grid{grid-template-columns:repeat(2,1fr);margin-top:20px;text-align:left}
 #packages .samples .avatar{background:#dae7ff;color:#19438b}
 #packages .samples p{margin-top:12px}
-#packages #pricing h2,#packages #faq h2{margin-top:26px}
+
 #packages .lead{align-items:flex-end}
 #packages .tabs{padding:5px;border-radius:100px;background:var(--bg);flex:none}
 #packages .tabs button{min-height:44px;padding:0 24px;font-size:15px;font-weight:550;border-radius:30px;color:var(--muted)}
@@ -239,7 +239,6 @@ html[data-theme=dark] #packages{color-scheme:dark;--paper:#101011;--bg:#18181a;-
         <div style="position:relative;padding-top:calc(59.556% + 49px)">
           <iframe title="Dashboard slides — Performance, Clients and Workflows" src="./assets/dashboard-motion-v2.html?v=night" style="position:absolute;inset:0;border:0;width:100%;height:100%;display:block;color-scheme:inherit;background:transparent"></iframe>
         </div>
-        <p class="hero-scene-caption" style="position:static;transform:none;display:table;margin:8px auto 0"><span class="caption-pulse"></span> Designed around the way you work.</p>
       </div>
       <div class="scroll-cue" aria-hidden="true">Scroll to explore <span>↓</span></div>
     </section>
@@ -312,18 +311,18 @@ html[data-theme=dark] #packages{color-scheme:dark;--paper:#101011;--bg:#18181a;-
 
     <div id="packages"><div class="package-wrap">
 <section id="reviews"><div class="wrap">
-<div class="center"><span class="package-label">Fiverr reviews</span><h2 class="review-title">In my client’s words.</h2><p class="sub">Four projects with one returning client in Germany.</p></div>
+<div class="center"><h2 class="review-title">In my client’s words.</h2><p class="sub">Four projects with one returning client in Germany.</p></div>
 <div class="grid" id="wall"></div>
 
 </div></section>
 <section id="pricing"><div class="wrap">
-<div class="row lead"><div><span class="package-label">Fiverr pricing</span><h2>Choose a package<br>for your project.</h2></div>
+<div class="row lead"><div><h2>Choose a package<br>for your project.</h2></div>
 <div class="tools"><label class="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12H22"/></svg>Currency <b id="current">USD</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg><select id="currency" aria-label="Display currency"></select></label><div class="tabs" role="group" aria-label="Choose a service">
 <button aria-pressed="true"><svg viewBox="0 0 40 40"><rect x="12" y="3" width="26" height="34" rx="3" fill="#19985e"/><path fill="#085632" d="M12 21H38V34Q38 37 35 37H12Z"/><rect x="1" y="9" width="23" height="23" rx="3" fill="#107448"/><path d="M8 14L17 27M17 14L8 27" stroke="white" stroke-width="3"/></svg>Excel</button>
 <button aria-pressed="false"><svg viewBox="0 0 40 40"><path fill="#ffb800" d="M1 10L20 3L39 10L20 18Z"/><path fill="#18bfff" d="M22 21L39 14V30L22 37Z"/><path fill="#f82b60" d="M1 14L18 21V37L1 30Z"/></svg>Airtable</button></div></div></div>
 <div class="grid" id="plans"></div>
 <p class="note"><span id="fxnote" aria-live="polite"></span> Confirm the final price on Fiverr. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a></p></div></section>
-<section id="faq"><div class="wrap faq"><div><span class="package-label">FAQs</span><h2>Frequently<br>asked questions.</h2><p class="sub">Still have questions about your project?</p><a class="pill" target="_blank" rel="noopener" href="./inquiry.html#form">Contact me</a></div><div class="qs">
+<section id="faq"><div class="wrap faq"><div><h2>Frequently<br>asked questions.</h2><p class="sub">Still have questions about your project?</p><a class="pill" target="_blank" rel="noopener" href="./inquiry.html#form">Contact me</a></div><div class="qs">
 
       <details><summary>What should I send?</summary><p>Describe a task you repeat, the tools you use and what you want to happen instead. Leave out passwords and private client data.</p></details>
       <details><summary>How much will it cost?</summary><p>Pricing depends on the number of tools, the state of your data and the steps to automate. Share a budget if you have one. We’ll agree on scope and price before work starts.</p></details>

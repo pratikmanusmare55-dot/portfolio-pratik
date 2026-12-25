@@ -90,9 +90,17 @@ html[data-theme=dark] #packages{color-scheme:dark;--paper:#101011;--bg:#18181a;-
 
 #packages .lead{align-items:flex-end}
 #packages .tabs{padding:5px;border-radius:100px;background:var(--bg);flex:none}
-#packages .tabs button{min-height:44px;padding:0 24px;font-size:15px;font-weight:550;border-radius:30px;color:var(--muted)}
+#packages .tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;white-space:nowrap;line-height:1.25;appearance:none;-webkit-appearance:none;min-height:44px;padding:0 24px;font-size:15px;font-weight:550;border-radius:30px;color:var(--muted)}
 #packages .tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 2px 9px #0001}
-#packages .tabs svg{width:20px;vertical-align:middle;margin-right:8px}
+#packages .tabs svg{display:block;width:20px;height:20px;flex:0 0 20px;margin:0}
+#packages .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#packages .cost>div{display:flex;align-items:baseline;gap:2px 6px;flex-wrap:wrap}
+#packages .cost>div b{margin-right:0;min-width:0}
+#packages .tools .fx{min-height:44px}
+#packages .tools{max-width:100%}
+#packages .tabs button:focus-visible{outline-offset:0}
+@media(max-width:800px){#packages .tools .tabs button{padding-inline:4px}#packages #plans{margin-top:20px}}
+@media(min-width:801px) and (max-width:1150px){#packages #pricing .cost{padding-inline:14px}#packages #pricing .inside h3{min-height:2.6em;line-height:1.3}}
 #packages .plan{padding:10px;display:flex;flex-direction:column;animation:p55-arrive .45s var(--easing) backwards}
 #packages .plan:nth-child(2){animation-delay:.04s}
 #packages .plan:nth-child(3){animation-delay:.08s}
@@ -318,8 +326,8 @@ html[data-theme=dark] #packages{color-scheme:dark;--paper:#101011;--bg:#18181a;-
 <section id="pricing"><div class="wrap">
 <div class="row lead"><div><h2>Choose a package<br>for your project.</h2></div>
 <div class="tools"><label class="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12H22"/></svg>Currency <b id="current">USD</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg><select id="currency" aria-label="Display currency"></select></label><div class="tabs" role="group" aria-label="Choose a service">
-<button aria-pressed="true"><svg viewBox="0 0 40 40"><rect x="12" y="3" width="26" height="34" rx="3" fill="#19985e"/><path fill="#085632" d="M12 21H38V34Q38 37 35 37H12Z"/><rect x="1" y="9" width="23" height="23" rx="3" fill="#107448"/><path d="M8 14L17 27M17 14L8 27" stroke="white" stroke-width="3"/></svg>Excel</button>
-<button aria-pressed="false"><svg viewBox="0 0 40 40"><path fill="#ffb800" d="M1 10L20 3L39 10L20 18Z"/><path fill="#18bfff" d="M22 21L39 14V30L22 37Z"/><path fill="#f82b60" d="M1 14L18 21V37L1 30Z"/></svg>Airtable</button></div></div></div>
+<button aria-pressed="true"><svg viewBox="0 0 40 40"><rect x="12" y="3" width="26" height="34" rx="3" fill="#19985e"/><path fill="#085632" d="M12 21H38V34Q38 37 35 37H12Z"/><rect x="1" y="9" width="23" height="23" rx="3" fill="#107448"/><path d="M8 14L17 27M17 14L8 27" stroke="white" stroke-width="3"/></svg><span>Excel</span></button>
+<button aria-pressed="false"><svg viewBox="0 0 40 40"><path fill="#ffb800" d="M1 10L20 3L39 10L20 18Z"/><path fill="#18bfff" d="M22 21L39 14V30L22 37Z"/><path fill="#f82b60" d="M1 14L18 21V37L1 30Z"/></svg><span>Airtable</span></button></div></div></div>
 <div class="grid" id="plans"></div>
 <p class="note"><span id="fxnote" aria-live="polite"></span> Confirm the final price on Fiverr. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a></p></div></section>
 <section id="faq"><div class="wrap faq"><div><h2>Frequently<br>asked questions.</h2><p class="sub">Still have questions about your project?</p><a class="pill" target="_blank" rel="noopener" href="./inquiry.html#form">Contact me</a></div><div class="qs">

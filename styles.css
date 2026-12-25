@@ -99,8 +99,7 @@ body{overflow-wrap:break-word}
 .button:hover{transform:none}
 @media(max-width:360px){.container{width:calc(100% - 28px)}.project-copy{padding-inline:18px}.hero-actions{flex-direction:column;align-items:center}.detail-flow{grid-template-columns:1fr}.nav-shell{gap:8px}}
 
-/* Apple-inspired circular action arrows */
-.apple-action-arrow{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#e8e8ed;color:#424245;margin-inline-start:5px;transition:background .2s,color .2s;line-height:1}.apple-action-arrow::before{content:"";width:15px;height:15px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 18L18 6M8 6h10v10' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 18L18 6M8 6h10v10' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}.service-arrow.apple-action-arrow{width:44px;height:44px;right:24px;top:24px}.service-arrow.apple-action-arrow::before{width:21px;height:21px}.detail-link .apple-action-arrow{width:44px;height:44px;flex-basis:44px}.detail-link .apple-action-arrow::before{width:21px;height:21px}.service-card .text-link .apple-action-arrow{display:none}html[data-theme=dark] .apple-action-arrow{background:#38383b;color:#f5f5f7}@media(hover:hover){a:hover .apple-action-arrow{background:#d8d8dd;color:#1d1d1f}html[data-theme=dark] a:hover .apple-action-arrow{background:#505055;color:white}}@media(prefers-reduced-motion:reduce){.apple-action-arrow{transition:none}}
+
 
 .proof-links{display:flex;gap:12px 26px;justify-content:center;flex-wrap:wrap;margin:20px auto;font-size:15px}
 .proof-links a,.project-faq a{color:#0064ca;text-decoration:underline;text-underline-offset:4px}
@@ -124,7 +123,5 @@ html[data-theme=dark] :is(.project-faq,.proof-links) a{color:#79bdff}
  .project-media img,.detail-card img{width:100%;height:auto;display:block}
 }
 
-/* Hide decorative link arrows on phones, including landscape. */
-@media (max-width: 700px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-  .apple-action-arrow, .service-arrow { display: none; }
-}
+/* Fallback for cached pages with decorative icons. */
+.apple-action-arrow, .service-arrow { display: none; }

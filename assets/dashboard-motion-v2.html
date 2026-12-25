@@ -7,7 +7,51 @@
 .surface{position:absolute;inset:0;overflow:hidden;border-radius:3.05vw;background:#f9fafc;box-shadow:0 -.2vw 2vw #1631550b;will-change:transform;transition:transform .38s ease-out;transform:translate3d(var(--x,0px),var(--y,0px),0) rotate(var(--r,0deg))}.veil{position:absolute;inset:0;background:#f5f9ff;opacity:1;transition:opacity .45s}.panel[data-level="0"] .veil{opacity:0}
 .panel[data-level="0"] .draw{animation:line 1.25s ease-out}.glint{animation:light 4s linear infinite}@keyframes line{from{stroke-dasharray:0 700}to{stroke-dasharray:700 700}}@keyframes light{from{stroke-dashoffset:20}to{stroke-dashoffset:-648}}.side{position:absolute;inset:1.12vw auto 0 1.22vw;width:15.4vw;background:radial-gradient(circle at 20% 6%,#303030,black 37%);color:white;border-radius:2.3vw 2.3vw 0 0;padding:2.3vw 1.25vw;font-size:1.07vw;line-height:3.6vw}.side b{display:block;font-size:1.86vw;margin:0 1vw 1.7vw;line-height:2.4vw}.side div{padding-left:1.05vw;color:#bcbcc2}.side .chosen{color:white;background:#ffffff18;border-radius:.6vw}.side small{color:#999;padding-left:1vw}.body{position:absolute;inset:2.2vw 1.9vw auto 18.5vw;font-size:1.1vw}.row{display:flex;align-items:center;justify-content:space-between}.body h2{font-size:2.25vw;letter-spacing:-.1vw;font-weight:500;margin:1.5vw 0 .25vw}.body small{font-size:1vw;color:#777}.body em{font-style:normal;background:#111;color:white;padding:.75vw 1.8vw;border-radius:5vw}.grid{display:grid;grid-template-columns:repeat(3,1fr) 1.45fr;gap:.65vw;margin-top:1.4vw}.card{border-radius:2.2vw;background:white;padding:1.7vw;box-shadow:0 .15vw .8vw #14152a04}.card b{display:block;font-size:1.95vw;font-weight:500;margin-top:.4vw}.card i{font-size:1vw;background:#1ac5cb;color:white;border-radius:1vw;padding:.2vw .6vw;font-style:normal}.wide{grid-column:span 3}.promo{background:linear-gradient(155deg,#e4d7fa,#7690ee 50%,#1d147e);color:white}.promo small{color:white}.promo b{font-size:1.45vw}.donut{margin:2vw auto;width:13vw;aspect-ratio:1;border-radius:100%;background:conic-gradient(#5328fd 42%,#adaaff 42% 77%,#efeffa 77%);display:grid;place-items:center}.donut span{display:grid;place-items:center;border-radius:100%;background:white;width:86%;height:86%;font-size:2vw}.bars{height:15vw;display:flex;align-items:end;justify-content:space-around;background:repeating-linear-gradient(0deg,#ececf6 0 1px,transparent 1px 25%);margin:2vw 0 1vw}.bars div{width:4.6%;height:var(--h);background:linear-gradient(#6332fe,#d8d0ff);border-radius:.6vw .6vw 0 0;transform-origin:bottom;transform:scaleY(.3);transition:transform .9s}.panel[data-level="0"] .bars div{transform:scaleY(1)}.foot{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:clamp(12px,2vh,26px)}.foot button{background:transparent;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}.foot button:hover{background:#e4e4eb}.foot .dot{width:20px;padding:0}.dot:before{content:'';background:#c9cad4;width:7px;height:7px;border-radius:10px;transition:.3s}.dot[aria-current=true]:before{width:20px;background:#171720}.foot svg{width:16px}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(max-width:700px){main{width:98vw}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-html,body{background:transparent;min-height:0;display:block;-webkit-text-size-adjust:100%;text-size-adjust:100%}main{width:100%;container-type:normal}.foot{height:48px;margin:0;color:#656572}.foot .dot[aria-current=true]:before{background:#737684}#stage{touch-action:pan-y;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}@media(max-width:760px),(pointer:coarse){.foot{gap:0}.foot .dot,.foot button{height:44px;width:44px}.foot button:hover{background:transparent}.foot svg{width:19px}}@supports not (aspect-ratio:1){#stage{height:59.556vw}}</style>
+html,body{background:transparent;min-height:0;display:block;-webkit-text-size-adjust:100%;text-size-adjust:100%}main{width:100%;container-type:normal}.foot{height:48px;margin:0;color:#656572}.foot .dot[aria-current=true]:before{background:#737684}#stage{touch-action:pan-y;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}@media(max-width:760px),(pointer:coarse){.foot{gap:0}.foot .dot,.foot button{height:44px;width:44px}.foot button:hover{background:transparent}.foot svg{width:19px}}@supports not (aspect-ratio:1){#stage{height:59.556vw}}html[data-mode="dark"]{color-scheme:dark;color:#f5f6fe}
+[data-mode=dark] #stage{background:radial-gradient(ellipse 64% 80% at 67% -15%,#21629f 0%,transparent 75%),radial-gradient(ellipse 55% 85% at 0 34%,#482a85,transparent 80%),radial-gradient(ellipse 58% 70% at 96% 90%,#302066,transparent 75%),linear-gradient(143deg,#172040,#111938 47%,#080b1d)}
+[data-mode=dark] #stage:before{opacity:.48}
+[data-mode=dark] .surface{background:#10131e;color:#f3f5ff;box-shadow:0 -1px 0 #abbffa50,0 -6px 25px #06081938}
+[data-mode=dark] .veil{background:linear-gradient(110deg,#4b4977,#344970 62%,#262848)}
+[data-mode=dark] .card{background:#1a1f2f;box-shadow:inset 0 0 0 1px #bacaff0a}
+[data-mode=dark] .body small{color:#b2bbd2}
+[data-mode=dark] .body em{background:#30364c}
+[data-mode=dark] .promo{background:linear-gradient(145deg,#57458c,#324b92,#251e60)}
+[data-mode=dark] .promo small{color:#ecebff}
+[data-mode=dark] .bars{background:repeating-linear-gradient(0deg,#343b50 0 1px,transparent 1px 25%)}
+[data-mode=dark] .bars div{background:linear-gradient(#9880ff,#5742bc 65%,#36305f)}
+[data-mode=dark] .donut{background:conic-gradient(#8864ff 42%,#b2aaff 42% 77%,#383e55 77%)}
+[data-mode=dark] .donut span{background:#1a1f2f}
+[data-mode=dark] .card i{background:#13484c;color:#7df5e8}
+[data-mode=dark] .side{background:radial-gradient(circle at 20% 6%,#212234,#080a11 41%)}
+[data-mode=dark] .foot{color:#bac1da}
+[data-mode=dark] .foot button:hover{background:#ffffff12}
+[data-mode=dark] .foot .dot:before{background:#535a70}
+[data-mode=dark] .foot .dot[aria-current=true]:before{background:#b3a4ff}
+[data-mode=dark] #performance :is(rect,circle)[fill="white"]{fill:#1a1f2f}
+[data-mode=dark] #performance [fill="#f7f8fa"]{fill:#252a3d}
+[data-mode=dark] #performance text:is([fill="#111"],[fill="#222"],[fill="#101015"],[fill="#16151d"],[fill="#13131a"]){fill:#f3f5ff}
+[data-mode=dark] #performance text:is([fill="#70717b"],[fill="#92939f"]){fill:#b5bdd4}
+[data-mode=dark] #performance text[fill="#00a6ad"]{fill:#62e6d9}
+[data-mode=dark] #performance [stroke="#16171e"]{stroke:#e1e6ff}
+[data-mode=dark] #performance [stroke="#e7e5ef"]{stroke:#363d54}
+[data-mode=dark] #performance [stroke="#f0f0fc"]{stroke:#353c53}
+[data-mode=dark] #performance [stroke="#5930f5"]{stroke:#8f6aff}
+[data-mode=dark] #performance [fill="#5930f5"]{fill:#9985ff}
+[data-mode=dark] #performance [fill="#00bfc8"]{fill:#08767d}
+[data-mode=dark] #performance [fill="#df398f"]{fill:#b6246b}
+[data-mode=dark] #performance [fill="#c3eaea"]{fill:#225264}
+[data-mode=dark] #performance [fill="#f9a5cf"]{fill:#64234c}
+[data-mode=dark] #performance #ink stop:first-child{stop-color:#987aff}
+[data-mode=dark] #performance #ink stop:last-child{stop-color:#ff63b7}
+[data-mode=dark] #performance #ad stop:first-child{stop-color:#604d96}
+[data-mode=dark] #performance #ad stop:nth-child(2){stop-color:#384b97}
+[data-mode=dark] #performance #aqua stop:first-child{stop-color:#11759a}
+[data-mode=dark] #performance #black stop:first-child{stop-color:#242537}
+[data-mode=dark] #performance #black stop:last-child{stop-color:#080a11}
+[data-mode=dark] #performance circle[cx="175"]{fill:#fafaff}
+[data-mode=dark] #performance rect[x="1034"]{fill:#363e59}
+@media(prefers-reduced-motion:no-preference){.surface,.card,.donut span,.foot button,#performance :is(rect,text,path,circle,stop){transition:background-color .28s,color .28s,fill .28s,stroke .28s,stop-color .28s,transform .38s ease-out}}
+</style>
 <main aria-label="Interactive dashboard slides"><div id="stage" tabindex="0" role="button" aria-label="Next dashboard. Move your pointer to tilt the stack, or swipe to change slides.">
 <div class="panel" data-level="0"><div class="surface"><svg id="performance" viewBox="0 0 1230 640" role="img" aria-label="Performance Overview, 12 to 18 August 2025" style="display:block;width:100%;font-family:Arial,sans-serif">
 <defs>
@@ -65,4 +109,9 @@ dots.forEach((d,i)=>d.onclick=()=>show(i))
 document.querySelector('#prev').onclick=()=>show(index-1)
 document.querySelector('#next').onclick=()=>show(index+1)
 document.onkeydown=e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight'||(e.target===stage&&['Enter',' '].includes(e.key))){e.preventDefault();show(index+1)}}
-show(0)</script></html>
+show(0)
+const root=parent.document.documentElement
+function syncTheme(){document.documentElement.dataset.mode=root.dataset.theme||'light'}
+new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});syncTheme()
+</script></html>
+

@@ -250,6 +250,13 @@ html[data-theme=dark] #work{--soft:#aaaab2;--rule:#ffffff26;--blue:#60acff}
 @media(prefers-reduced-motion:no-preference){@keyframes spotlightShow{from{opacity:.15;transform:translateY(9px)}}#work .in,#work #spot,#work .stage img{animation:spotlightShow .32s ease-out}}
 #work .stage img{inset:3.5%;margin:auto}#work .item{justify-content:space-between}#work .in .explore{text-decoration:none}#work .steps button{height:40px}#work .stage[hidden]{display:none!important}
 @media(max-width:760px){#work{width:calc(100% - 36px);padding-top:32px}}
+</style><style>
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #packages #service-options{background:linear-gradient(145deg,#ffffffc4,#ffffff98);border:1px solid #ffffffb3;-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);box-shadow:0 0 0 1px #22335115,inset 0 1px 2px #fffd,0 10px 28px #18233a17}
+ html[data-theme=dark] #packages #service-options{background:linear-gradient(145deg,#232733d1,#151820ad);border-color:#ffffff26;box-shadow:inset 0 1px 1px #ffffff12,0 12px 30px #0004}
+ #packages #service-options small{color:var(--ink-2)}
+}
+@media(prefers-reduced-transparency:reduce){#packages #service-options{background:var(--paper)!important}}
 </style></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -296,7 +303,7 @@ n8n</span><span class="stack-brand"><img src="https://www.google.com/s2/favicons
 </section>
 
     <section id="automation-studio" aria-label="Interactive automation demo" style="width:100%;max-width:none;padding:0;margin:0">
-      <iframe title="Pratik — Automation Studio" loading="lazy" style="display:block;width:100%;height:950px;border:0" src="./assets/automation-studio/index.html?v=1"></iframe>
+      <iframe title="Pratik — Automation Studio" loading="lazy" style="display:block;width:100%;height:950px;border:0" src="./assets/automation-studio/index.html?v=2"></iframe>
     </section>
     <script>
     (() => {

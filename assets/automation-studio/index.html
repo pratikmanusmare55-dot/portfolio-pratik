@@ -99,7 +99,7 @@ h1{margin-bottom:54px}
 </style>
 <button id=mode aria-label="Toggle color theme">☾</button>
 <h1>See how a new inquiry moves from your website to your CRM<br> and gets a personal reply in seconds.</h1>
-<div class=control><div class=note>Watch it <br>in action!<svg viewBox="0 0 86 28" style="height:28px" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M3 4Q28 39 77 10 M58 8L78 10 66 23"/></svg></div><div class="select-wrap"><select id=scenario aria-label="Choose workflow"><option>Client onboarding</option><option>Lead follow-up</option><option>Weekly reporting</option></select></div><button id=run>Run demo</button></div>
+<div class=control><div class=note><span class="ink-writing">Watch it <br>in action!</span><svg viewBox="0 0 86 28" style="height:28px" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M3 4Q28 39 77 10 M58 8L78 10 66 23"/></svg></div><div class="select-wrap"><select id=scenario aria-label="Choose workflow"><option>Client onboarding</option><option>Lead follow-up</option><option>Weekly reporting</option></select></div><button id=run>Run demo</button></div>
 <p>Tools behind the automation</p><div id=brands></div>
 <main><div class=app>
 <div class=bar><div class=row><i class=lights></i> ◫　 ‹　 ›</div><div class=address>Pratik　/　Automation Studio</div><div>⇧　 ＋　 ❐</div></div>
@@ -175,4 +175,15 @@ if (window!==parent) {
  }
 }
 start()
-</script></html>
+</script><style>
+@font-face{font-family:PortfolioInk;src:url('Caveat_700Bold.woff') format('woff');font-weight:700;font-display:swap}
+.note{font-family:PortfolioInk,cursive!important;font-weight:700!important}
+.note .ink-writing{display:inline-block}
+.note.ink-ready .ink-writing{clip-path:inset(0 100% 0 0)}
+.note.ink-ready svg{visibility:hidden}
+.note.ink-ready.ink-play .ink-writing{animation:portfolioWrite 1.5s linear both}
+.note.ink-ready.ink-play svg{visibility:visible;stroke-dasharray:180;animation:portfolioArrow .8s 1.5s ease-out both}
+@keyframes portfolioWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes portfolioArrow{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.note .ink-writing{clip-path:none!important;animation:none!important}.note svg{visibility:visible!important;animation:none!important;stroke-dashoffset:0!important}}
+</style><script>(()=>{const el=document.querySelector('.note');if(!el||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;el.classList.add('ink-ready');const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){el.classList.add('ink-play');observer.disconnect()}},{threshold:0.1});observer.observe(el);})();</script></html>

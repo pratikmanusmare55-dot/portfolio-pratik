@@ -16,6 +16,61 @@
     else menu.setAttribute("inert", "");
   }
 
+  // One native activation covers touch, mouse and keyboard. Keep the anchor as fallback.
+  const homeLinks = [...document.querySelectorAll('a.wordmark')];
+  const homeKey = 'portfolio:blink-on-arrival';
+  const logoTemplate = document.createElement('template');
+  logoTemplate.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="40" height="40" class="bot-logo" aria-hidden="true" focusable="false">
+<circle class="bot-disc" cx="560" cy="560" r="560" fill="#060608"/>
+<g class="bot-head"><g transform="translate(-67 -73)">
+<rect x="579" y="232" width="126" height="130" rx="34" fill="#0085ff"/>
+<g class="bot-face" fill="#fff">
+<path d="M538 890L534 969Q370 980 301 1112L625 1350 949 1115Q872 984 692 970L696 899Z"/>
+<path d="M270 542Q216 520 207 586L198 632Q192 691 250 684ZM997 642Q1053 636 1039 705L1031 751Q1018 801 975 785Z"/>
+<path d="M452 395C340 381 301 437 281 566C237 835 249 865 515 906C875 962 924 949 957 741C1003 452 1013 463 452 395Z"/>
+</g>
+<path class="bot-ink" d="M446 553L561 650 439 749M649 756L807 775" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="66"/><g transform="rotate(7 615 650)">
+<g class="bot-eyes" fill="#060608">
+<rect x="447" y="619" width="82" height="157" rx="40"/>
+<rect x="713" y="619" width="82" height="157" rx="40"/>
+</g></g></g></g></svg>`;
+  function blink(link) {
+    if (!link || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    link.classList.remove('is-blinking');
+    void link.offsetWidth;
+    link.classList.add('is-blinking');
+  }
+  for (const link of homeLinks) {
+    link.querySelector('img.bot-logo')?.replaceWith(logoTemplate.content.cloneNode(true));
+    link.addEventListener('animationend', e => {
+      if (e.animationName === 'botPress') link.classList.remove('is-blinking');
+    });
+    link.addEventListener('click', e => {
+      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      setMenu(false);
+      blink(link);
+      if (link.getAttribute('href') === '#top') {
+        e.preventDefault();
+        if (location.hash !== '#top') history.pushState(null, '', '#top');
+        if (link !== homeLinks[0]) {
+          homeLinks[0].focus({preventScroll:true});
+          blink(homeLinks[0]);
+        }
+        window.scrollTo(0, 0);
+      } else {
+        // Replay after navigation without making visitors wait for the animation.
+        try { sessionStorage.setItem(homeKey, String(Date.now())); } catch {}
+      }
+    });
+  }
+  if (homeLinks[0]?.getAttribute('href') === '#top') {
+    try {
+      const stamp = Number(sessionStorage.getItem(homeKey));
+      sessionStorage.removeItem(homeKey);
+      if (stamp && Date.now() - stamp < 10000) requestAnimationFrame(() => blink(homeLinks[0]));
+    } catch {}
+  }
+
   toggle?.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
   menu?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", event => {

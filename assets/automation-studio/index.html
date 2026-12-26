@@ -1,13 +1,14 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Automation Studio · Pratik Manusmare</title>
+<link rel="stylesheet" href="../../typography.css?v=1">
 <style>
-@font-face{font-family:i;src:url(Inter_400Regular.woff)}@font-face{font-family:i;font-weight:bold;src:url(Inter_700Bold.woff)}@font-face{font-family:c;src:url(Caveat_700Bold.woff)}
-*{box-sizing:border-box}body{--bg:#fafbff;--paper:white;--soft:#f6f8fb;--line:#e6eaf1;--ink:#192639;--sub:#68758a;--blue:#0071e3;--teal:#008471;--dot:#b7cbe4;--wash:#deebff;margin:0;color:var(--ink);font:14px i,sans-serif;background:radial-gradient(var(--dot) .8px,transparent 1px) center top/22px 22px,radial-gradient(ellipse at 40% 40%,var(--wash),transparent 76%),var(--bg);min-height:100vh;text-align:center;padding:30px 0 42px}
+
+*{box-sizing:border-box}body{--bg:#fafbff;--paper:white;--soft:#f6f8fb;--line:#e6eaf1;--ink:#192639;--sub:#68758a;--blue:#0071e3;--teal:#008471;--dot:#b7cbe4;--wash:#deebff;margin:0;color:var(--ink);font:14px var(--font);background:radial-gradient(var(--dot) .8px,transparent 1px) center top/22px 22px,radial-gradient(ellipse at 40% 40%,var(--wash),transparent 76%),var(--bg);min-height:100vh;text-align:center;padding:30px 0 42px}
 body.dark{--bg:#090f19;--wash:#102b50;--paper:#141f2f;--soft:#0d1625;--line:#2a3951;--ink:white;--sub:#adbdd3;--blue:#54abff;--teal:#53ebca;--dot:#34455a;color-scheme:dark}
 button,select{cursor:pointer;color:inherit;background:none;border:0;font:inherit}button:hover{filter:brightness(.91);color:var(--blue)}#mode{position:absolute;right:3%;top:16px;border-radius:100%;width:34px;height:34px;font-size:21px;background:var(--paper);box-shadow:0 2px 9px #13264e12}
-h1{font:clamp(16px,1.5vw,21px)/1.5 i;margin:0 auto 18px;letter-spacing:-.45px;width:85%}
+h1{font:clamp(16px,1.5vw,21px)/1.5 var(--font);margin:0 auto 18px;letter-spacing:-.45px;width:85%}
 .control{display:flex;position:relative;margin:auto;padding:5px;width:min(344px,94vw);background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 15px #2442680a}
 select{flex:1;min-width:0;font-size:13px;padding-left:9px}option{background:var(--paper)}#run{background:linear-gradient(#329afa,#0065da);color:white;box-shadow:inset 0 1px 3px #fff8,0 2px 5px #006aff30;border-radius:7px;font-size:13px;padding:10px 18px}
-.note{position:absolute;right:104%;top:8px;transform:rotate(-10deg);font:21px/.89 c;color:var(--teal);width:120px}.note svg{position:absolute;left:69px;top:35px;width:80px;stroke-dasharray:130;animation:draw 1.3s ease-out}@keyframes draw{from{stroke-dashoffset:130}}
+.note{position:absolute;right:104%;top:8px;transform:rotate(-10deg);font:600 16px/1.2 var(--font);color:var(--teal);width:120px}.note svg{position:absolute;left:69px;top:35px;width:80px;stroke-dasharray:130;animation:draw 1.3s ease-out}@keyframes draw{from{stroke-dashoffset:130}}
 p{font-size:13px;color:var(--sub);margin:23px 0 16px}#brands{max-width:995px;width:84%;margin:auto;display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-weight:bold;letter-spacing:-.7px;font-size:clamp(15px,1.5vw,21px)}
 #brands span,.row,.bar,.tabs,.tool,.title,.setting,.line{display:flex;align-items:center;gap:.6em}
 #brands svg{filter:grayscale(1);opacity:.8}.dark #brands svg{filter:grayscale(1) brightness(1.9)}
@@ -42,7 +43,7 @@ html,body{margin:0;min-height:0;overflow-x:clip;-webkit-text-size-adjust:100%;te
 body.embedded{overflow:hidden}body.embedded #mode{display:none}
 .note{pointer-events:none;font-synthesis:none}
 @media(max-width:850px){
-.note{display:block;top:-35px;right:3%;width:auto;font:22px/1 c;transform:rotate(-5deg)}
+.note{display:block;top:-35px;right:3%;width:auto;font:600 16px/1.2 var(--font);transform:rotate(-5deg)}
 .note br{display:none}.note svg{display:block;left:-40px;top:5px;width:38px;height:20px;transform:scaleX(-1) rotate(18deg)}
 h1{margin-bottom:48px;padding-top:0}
 body{padding:34px 0 26px}

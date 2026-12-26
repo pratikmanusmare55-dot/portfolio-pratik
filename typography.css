@@ -1,0 +1,22 @@
+/* Use the native Apple face where available and the bundled Inter elsewhere. */
+@font-face {
+  font-family: "Portfolio Inter";
+  src: url("assets/automation-studio/Inter_400Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Portfolio Inter";
+  src: url("assets/automation-studio/Inter_700Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "SF Pro Display", "Portfolio Inter", system-ui, sans-serif;
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea, optgroup, option, dialog, svg text {
+  font-family: var(--font);
+}
+input::file-selector-button { font-family: var(--font); }

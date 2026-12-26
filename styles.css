@@ -1,5 +1,5 @@
 /* Portfolio Pratik · Original Apple-inspired visual system. No Apple assets or fonts redistributed. */
-:root{--bg:#f5f5f7;--paper:#fff;--ink:#1d1d1f;--ink-2:#313131;--muted:#6e6e73;--blue:#0071e3;--blue-dark:#005ec7;--line:rgba(0,0,0,.10);--easing:cubic-bezier(.2,.65,.25,1);--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+:root{--bg:#f5f5f7;--paper:#fff;--ink:#1d1d1f;--ink-2:#313131;--muted:#6e6e73;--blue:#0071e3;--blue-dark:#005ec7;--line:rgba(0,0,0,.10);--easing:cubic-bezier(.2,.65,.25,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:82px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.48;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}

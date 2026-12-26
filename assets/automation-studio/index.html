@@ -178,12 +178,12 @@ start()
 </script><style>
 @font-face{font-family:PortfolioInk;src:url('Caveat_700Bold.woff') format('woff');font-weight:700;font-display:swap}
 .note{font-family:PortfolioInk,cursive!important;font-weight:700!important}
-.note .ink-writing{display:inline-block}
-.note.ink-ready .ink-writing{clip-path:inset(0 100% 0 0)}
+.note .ink-writing{display:inline-block;white-space:inherit;-webkit-text-size-adjust:100%;text-size-adjust:100%;padding-inline:2px;margin-inline:-2px}
+.note.ink-ready .ink-writing{-webkit-clip-path:inset(-20% 100% -20% -10%);clip-path:inset(-20% 100% -20% -10%)}
 .note.ink-ready svg{visibility:hidden}
 .note.ink-ready.ink-play .ink-writing{animation:portfolioWrite 1.5s linear both}
 .note.ink-ready.ink-play svg{visibility:visible;stroke-dasharray:180;animation:portfolioArrow .8s 1.5s ease-out both}
-@keyframes portfolioWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes portfolioWrite{from{-webkit-clip-path:inset(-20% 100% -20% -10%);clip-path:inset(-20% 100% -20% -10%)}to{-webkit-clip-path:inset(-20% -10% -20% -10%);clip-path:inset(-20% -10% -20% -10%)}}
 @keyframes portfolioArrow{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.note .ink-writing{clip-path:none!important;animation:none!important}.note svg{visibility:visible!important;animation:none!important;stroke-dashoffset:0!important}}
-</style><script>(()=>{const el=document.querySelector('.note');if(!el||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;el.classList.add('ink-ready');const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){el.classList.add('ink-play');observer.disconnect()}},{threshold:0.1});observer.observe(el);})();</script></html>
+@media(prefers-reduced-motion:reduce){.note .ink-writing{-webkit-clip-path:none!important;clip-path:none!important;animation:none!important}.note svg{visibility:visible!important;animation:none!important;stroke-dashoffset:0!important}}
+</style><script>(()=>{const el=document.querySelector('.note');if(!el||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const play=()=>{if(el.classList.contains('ink-play'))return;el.classList.add('ink-ready');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ink-play')))};const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('700 20px PortfolioInk'),new Promise(resolve=>setTimeout(resolve,500))]).then(play,play)}else play()}},{threshold:0.01});observer.observe(el);})();</script></html>

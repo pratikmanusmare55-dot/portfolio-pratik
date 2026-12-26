@@ -225,4 +225,91 @@ const play=()=>{
 };
 const start=()=>{if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('700 24px PortfolioInk'),new Promise(resolve=>setTimeout(resolve,500))]).then(play,play);else play()};
 if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start()}},{threshold:.1});observer.observe(note)}else start();
-});})();</script></html>
+});})();</script><style>
+body.wave-grid,.canvas.wave-grid{isolation:isolate;background-image:none}
+body.wave-grid{position:relative;background:radial-gradient(ellipse at 40% 40%,var(--wash),transparent 76%),var(--bg)}
+.wave-dots{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+</style>
+<script>
+(()=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const layers=[document.body,document.querySelector('.canvas')].map((host,i)=>{
+   const c=document.createElement('canvas'),ctx=c.getContext('2d');
+   if(!ctx)return null;
+   c.className='wave-dots';c.setAttribute('aria-hidden','true');
+   host.prepend(c);host.classList.add('wave-grid');
+   return {host,c,ctx,inner:i===1};
+ }).filter(Boolean);
+ let t=0,last=0,id=0,pointer=null,touchEnd,bursts=[],dirty=true;
+ function resize(){
+   wake();
+   for(const l of layers){
+     const w=l.c.clientWidth,h=l.c.clientHeight;
+     if(!w||!h)continue;
+     const scale=Math.min(2,devicePixelRatio||1,Math.sqrt(4000000/(w*h)));
+     l.w=w;l.h=h;l.c.width=Math.round(w*scale);l.c.height=Math.round(h*scale);
+     l.ctx.setTransform(l.c.width/w,0,0,l.c.height/h,0,0);
+   }
+   dirty=true;
+ }
+ function render({ctx,c,w,h,inner},dark){
+   if(!w||!h)return;
+   const rect=c.getBoundingClientRect(),gap=22;
+   ctx.clearRect(0,0,w,h);
+   ctx.fillStyle=dark?'#bad7ff':'#192a41';
+   const mx=pointer?pointer.x-rect.left:-999,my=pointer?pointer.y-rect.top:-999;
+   for(let x=(w%gap)/2-gap;x<w+gap;x+=gap){
+     const sx=x*.017-t*1.7;
+     for(let y=11;y<h+gap;y+=gap){
+       const wave=Math.sin(sx+y*.009);
+       let dy=wave*3.6+Math.cos(y*.021-x*.007-t*1.1)*1.5;
+       let dx=Math.cos(x*.013+y*.012-t*1.4)*1.7;
+       let e=((wave+1)*.5)**4*.65;
+       const a=x-mx,b=y-my;
+       if(a*a+b*b<40000){
+         const f=Math.exp(-(a*a+b*b)/7000);
+         dx+=a*f*.22;dy+=b*f*.22;e+=f;
+       }
+       for(const p of bursts){
+         const u=x+rect.left-p.x,v=y+rect.top-p.y,r=Math.sqrt(u*u+v*v)||1,age=t-p.time;
+         const f=Math.exp(-(((r-age*190)/25)**2))*(1-age/3);
+         dx+=u/r*f*7;dy+=v/r*f*7;e+=f;
+       }
+       e=Math.min(1,e);
+       ctx.globalAlpha=(.22+e*.43)*(inner ? .57:1)*(dark ? .78:1);
+       ctx.beginPath();ctx.arc(x+dx,y+dy,(.88+e*1.05)*(inner ? .85:1),0,Math.PI*2);ctx.fill();
+     }
+   }
+ }
+ function tick(now){
+   id=0;
+   if(!showing||document.hidden||motion.matches||paused){last=0;return}
+   if(dirty||!last||now-last>=30){
+     t+=last?Math.min(.06,(now-last)/1000):0;last=now;dirty=false;
+     bursts=bursts.filter(p=>t-p.time<3);
+     const dark=document.body.classList.contains('dark');
+     layers.forEach(l=>render(l,dark));
+   }
+   id=requestAnimationFrame(tick);
+ }
+ function wake(){
+   layers.forEach(l=>{l.c.hidden=motion.matches;l.host.classList.toggle('wave-grid',!motion.matches)});
+   if(!id&&showing&&!paused&&!motion.matches&&!document.hidden)id=requestAnimationFrame(tick);
+ }
+ function track(e){pointer={x:e.clientX,y:e.clientY}}
+ document.addEventListener('pointermove',track,{passive:true});
+ document.addEventListener('pointerdown',e=>{
+   if(paused||motion.matches)return;
+   track(e);bursts.push({...pointer,time:t});bursts=bursts.slice(-3);
+   if(e.pointerType==='touch'){clearTimeout(touchEnd);touchEnd=setTimeout(()=>pointer=null,750)}
+ },{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>pointer=null);
+ document.addEventListener('pointercancel',()=>pointer=null);
+ document.addEventListener('visibilitychange',wake);
+ document.addEventListener('click',wake);
+ motion.addEventListener('change',resize);
+ const update=window.updatePreview;
+ if(update)window.updatePreview=(...args)=>{update(...args);wake()};
+ const ro=new ResizeObserver(resize);layers.forEach(l=>ro.observe(l.host));resize();
+})();
+</script></html>

@@ -126,6 +126,8 @@ html[data-theme=dark] :is(.project-faq,.proof-links) a{color:#79bdff}
 /* Fallback for cached pages with decorative icons. */
 .apple-action-arrow, .service-arrow { display: none; }
 
+}
+
 /* Home mark: retain the static image when scripts are disabled. */
 .wordmark { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .wordmark svg.bot-logo { overflow: hidden; border-radius: 50%; pointer-events: none; }

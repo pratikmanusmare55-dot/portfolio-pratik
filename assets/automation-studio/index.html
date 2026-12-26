@@ -177,13 +177,52 @@ if (window!==parent) {
 start()
 </script><style>
 @font-face{font-family:PortfolioInk;src:url('Caveat_700Bold.woff') format('woff');font-weight:700;font-display:swap}
-.note{font-family:PortfolioInk,cursive!important;font-weight:700!important}
-.note .ink-writing{display:inline-block;white-space:inherit;-webkit-text-size-adjust:100%;text-size-adjust:100%;padding-inline:2px;margin-inline:-2px}
-.note.ink-ready .ink-writing{-webkit-clip-path:inset(-20% 100% -20% -10%);clip-path:inset(-20% 100% -20% -10%)}
+
+.note{font-family:PortfolioInk,cursive!important;font-weight:700!important;font-synthesis:none;line-height:1.2;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.note .ink-writing{display:inline-block;white-space:inherit;padding:2px 3px;margin:-2px -3px;overflow:visible}
+.ink-word{display:inline-block;white-space:nowrap}
+.ink-letter{display:inline-block;transform-origin:50% 80%}
+.ink-ready .ink-letter{opacity:0}
+.ink-ready.ink-play .ink-letter{animation:portfolioLetter .42s cubic-bezier(.22,.7,.3,1) both;animation-delay:var(--ink-delay)}
 .note.ink-ready svg{visibility:hidden}
-.note.ink-ready.ink-play .ink-writing{animation:portfolioWrite 1.5s linear both}
-.note.ink-ready.ink-play svg{visibility:visible;stroke-dasharray:180;animation:portfolioArrow .8s 1.5s ease-out both}
-@keyframes portfolioWrite{from{-webkit-clip-path:inset(-20% 100% -20% -10%);clip-path:inset(-20% 100% -20% -10%)}to{-webkit-clip-path:inset(-20% -10% -20% -10%);clip-path:inset(-20% -10% -20% -10%)}}
-@keyframes portfolioArrow{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.note .ink-writing{-webkit-clip-path:none!important;clip-path:none!important;animation:none!important}.note svg{visibility:visible!important;animation:none!important;stroke-dashoffset:0!important}}
-</style><script>(()=>{const el=document.querySelector('.note');if(!el||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const play=()=>{if(el.classList.contains('ink-play'))return;el.classList.add('ink-ready');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ink-play')))};const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('700 20px PortfolioInk'),new Promise(resolve=>setTimeout(resolve,500))]).then(play,play)}else play()}},{threshold:0.01});observer.observe(el);})();</script></html>
+.note.ink-ready.ink-play svg{visibility:visible;animation:none}
+.note.ink-ready.ink-play svg path{stroke-dasharray:var(--ink-length);animation:portfolioArrow .75s ease-out var(--arrow-delay) both}
+@keyframes portfolioLetter{0%{opacity:0;transform:translate(-1px,3px) rotate(-7deg)}45%{opacity:1;transform:translate(0,-1px) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes portfolioArrow{from{stroke-dashoffset:var(--ink-length)}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.ink-letter{opacity:1!important;transform:none!important;animation:none!important}.note svg{visibility:visible!important;animation:none!important}.note svg path{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}}
+
+.note{font-size:24px;width:134px}
+.note svg{top:49px;left:78px;overflow:visible}
+@media(max-width:850px){.note{font-size:24px;width:auto;top:-43px}.note svg{top:7px!important;left:-46px}}
+@media(max-width:355px){.note{font-size:23px}}
+</style><script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.ink-writing').forEach(label=>{
+const note=label.parentElement;
+let observer;
+const play=()=>{
+ if(note.classList.contains('ink-play'))return;
+ if(observer)observer.disconnect();
+ const original=label.cloneNode(true),fragment=document.createDocumentFragment();
+ let count=0;
+ for(const node of Array.from(original.childNodes)){
+   if(node.nodeType!==3){fragment.append(node);continue;}
+   for(const part of node.textContent.split(/(\s+)/)){
+     if(!part)continue;
+     if(/^\s+$/.test(part)){fragment.append(document.createTextNode(part));continue;}
+     const word=document.createElement('span');word.className='ink-word';
+     for(const char of Array.from(part)){
+       const letter=document.createElement('span');letter.className='ink-letter';letter.textContent=char;
+       letter.style.setProperty('--ink-delay',(count++*.095).toFixed(3)+'s');word.append(letter);
+     }
+     fragment.append(word);
+   }
+ }
+ label.setAttribute('role','img');label.setAttribute('aria-label',original.textContent.replace(/\s+/g,' ').trim());
+ label.replaceChildren(fragment);
+ note.style.setProperty('--arrow-delay',(Math.max(0,count-1)*.095+.42).toFixed(3)+'s');
+ note.querySelectorAll('svg path').forEach(path=>path.style.setProperty('--ink-length',Math.ceil(path.getTotalLength())+2));
+ note.classList.add('ink-ready','ink-play');
+};
+const start=()=>{if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('700 24px PortfolioInk'),new Promise(resolve=>setTimeout(resolve,500))]).then(play,play);else play()};
+if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start()}},{threshold:.1});observer.observe(note)}else start();
+});})();</script></html>

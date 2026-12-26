@@ -90,13 +90,52 @@ let root=parent.document.documentElement;function theme(){document.body.classLis
 &lt;/script>&lt;/html>
 "></iframe><small>Interactive demo · Sample data only · Changes reset on reload</small></section><section class="container" id="service-pricing" data-service="airtable-systems"><h2>Choose your Airtable package.</h2><div class="sp-grid"></div><p class="sp-disclaimer">Estimated prices in USD per project. Select a package to review the details in your inquiry.</p></section><script src="assets/service-packages-55.js?v=2" defer></script><section class="container section detail-overview"><div><p class="eyebrow">Overview</p><h2 class="section-heading">Designed around your business.</h2></div><div><p>Everything connected. Everything in place. This service focuses on linked records, custom interfaces, filtered views, validation rules. The final configuration depends on your requirements and available data.</p><p><strong>Tools:</strong> Airtable</p></div></section><section class="detail-band section"><div class="container"><p class="eyebrow">Capabilities</p><h2 class="section-heading">What it can do.</h2><div class="detail-features"><article><span>01</span><h3>Linked records</h3><p>Define requirements and configure the system around your data.</p></article><article><span>02</span><h3>Custom interfaces</h3><p>Make information easier to manage and review.</p></article><article><span>03</span><h3>Filtered views</h3><p>Support consistent day-to-day operations.</p></article><article><span>04</span><h3>Validation rules</h3><p>Review the setup against agreed acceptance criteria.</p></article></div></div></section><section class="container section"><p class="eyebrow">Technical workflow · proposed</p><h2 class="section-heading">From input to output.</h2><ol class="detail-flow"><li>Capture records</li><li>Link tables</li><li>Validate data</li><li>Publish interfaces</li></ol><h3>Validation checklist</h3><p>Test sample inputs, missing fields, duplicate records, calculation accuracy where relevant, and the expected final output before handover.</p></section><section class="detail-band section"><div class="container"><p class="eyebrow">Practical use cases</p><h2 class="section-heading">Where it fits.</h2><div class="detail-features"><article><h3>Clients and projects</h3><p>Adapt the setup to your team's requirements and review the output together.</p></article><article><h3>Inventory tracking</h3><p>Adapt the setup to your team's requirements and review the output together.</p></article><article><h3>Expense management</h3><p>Adapt the setup to your team's requirements and review the output together.</p></article></div></div></section><section class="container section"><h2 class="section-heading">Explore related work.</h2><div class="detail-grid"><a class="detail-card" href="airtable-budget.html"><img src="assets/airtable-budget.svg" alt="" loading="lazy"><div><h3>Airtable Budget System</h3><p>Every number. In its place.</p><span class="text-link">Learn more</span></div></a></div></section><section class="detail-cta section"><h2>Let's build your solution.</h2><a class="button button-primary" href="inquiry.html?from=airtable-systems#form">Discuss this project</a> <a class="button button-subtle" href="inquiry.html?from=airtable-systems#contact-options">Contact options</a></section></main><footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="index.html" aria-label="Pratik Manusmare, home"><img class="bot-logo" src="assets/bot/logo.svg" width="40" height="40" alt=""></a><span>Independent automation specialist · Maharashtra, India</span><span>© <span id="year">2026</span> Pratik Manusmare.</span></div></footer><style>
 @font-face{font-family:PortfolioInk;src:url('assets/automation-studio/Caveat_700Bold.woff') format('woff');font-weight:700;font-display:swap}
-.hint{font-family:PortfolioInk,cursive!important;font-weight:700!important}
-.hint .ink-writing{display:inline-block}
-.hint.ink-ready .ink-writing{clip-path:inset(0 100% 0 0)}
+
+.hint{font-family:PortfolioInk,cursive!important;font-weight:700!important;font-synthesis:none;line-height:1.2;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hint .ink-writing{display:inline-block;white-space:inherit;padding:2px 3px;margin:-2px -3px;overflow:visible}
+.ink-word{display:inline-block;white-space:nowrap}
+.ink-letter{display:inline-block;transform-origin:50% 80%}
+.ink-ready .ink-letter{opacity:0}
+.ink-ready.ink-play .ink-letter{animation:portfolioLetter .42s cubic-bezier(.22,.7,.3,1) both;animation-delay:var(--ink-delay)}
 .hint.ink-ready svg{visibility:hidden}
-.hint.ink-ready.ink-play .ink-writing{animation:portfolioWrite 1.5s linear both}
-.hint.ink-ready.ink-play svg{visibility:visible;stroke-dasharray:180;animation:portfolioArrow .8s 1.5s ease-out both}
-@keyframes portfolioWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes portfolioArrow{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.hint .ink-writing{clip-path:none!important;animation:none!important}.hint svg{visibility:visible!important;animation:none!important;stroke-dashoffset:0!important}}
-</style><script>(()=>{const el=document.querySelector('.hint');if(!el||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;el.classList.add('ink-ready');const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){el.classList.add('ink-play');observer.disconnect()}},{threshold:0.1});observer.observe(el);})();</script></body></html>
+.hint.ink-ready.ink-play svg{visibility:visible;animation:none}
+.hint.ink-ready.ink-play svg path{stroke-dasharray:var(--ink-length);animation:portfolioArrow .75s ease-out var(--arrow-delay) both}
+@keyframes portfolioLetter{0%{opacity:0;transform:translate(-1px,3px) rotate(-7deg)}45%{opacity:1;transform:translate(0,-1px) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes portfolioArrow{from{stroke-dashoffset:var(--ink-length)}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.ink-letter{opacity:1!important;transform:none!important;animation:none!important}.hint svg{visibility:visible!important;animation:none!important}.hint svg path{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}}
+
+.hint{font-size:26px;max-width:calc(100% - 110px);white-space:nowrap}
+.hint svg{top:13px;overflow:visible}
+@media(max-width:810px){.hint{font-size:25px;max-width:calc(100% - 94px)}}
+@media(max-width:355px){.hint{font-size:23px}}
+</style><script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.ink-writing').forEach(label=>{
+const note=label.parentElement;
+let observer;
+const play=()=>{
+ if(note.classList.contains('ink-play'))return;
+ if(observer)observer.disconnect();
+ const original=label.cloneNode(true),fragment=document.createDocumentFragment();
+ let count=0;
+ for(const node of Array.from(original.childNodes)){
+   if(node.nodeType!==3){fragment.append(node);continue;}
+   for(const part of node.textContent.split(/(\s+)/)){
+     if(!part)continue;
+     if(/^\s+$/.test(part)){fragment.append(document.createTextNode(part));continue;}
+     const word=document.createElement('span');word.className='ink-word';
+     for(const char of Array.from(part)){
+       const letter=document.createElement('span');letter.className='ink-letter';letter.textContent=char;
+       letter.style.setProperty('--ink-delay',(count++*.095).toFixed(3)+'s');word.append(letter);
+     }
+     fragment.append(word);
+   }
+ }
+ label.setAttribute('role','img');label.setAttribute('aria-label',original.textContent.replace(/\s+/g,' ').trim());
+ label.replaceChildren(fragment);
+ note.style.setProperty('--arrow-delay',(Math.max(0,count-1)*.095+.42).toFixed(3)+'s');
+ note.querySelectorAll('svg path').forEach(path=>path.style.setProperty('--ink-length',Math.ceil(path.getTotalLength())+2));
+ note.classList.add('ink-ready','ink-play');
+};
+const start=()=>{if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('700 24px PortfolioInk'),new Promise(resolve=>setTimeout(resolve,500))]).then(play,play);else play()};
+if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start()}},{threshold:.1});observer.observe(note)}else start();
+});})();</script></body></html>

@@ -458,7 +458,11 @@ html:has(#order[open]){overflow:hidden}
  appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;
  position:relative;isolation:isolate;flex:0 0 44px;border-radius:50%;padding:0;outline:none;
 }
-#packages #order form button:focus-visible{outline:none}
+#packages #order #orderTier:focus,
+#packages #order form button:focus,
+#packages #order form button:focus-visible{
+ outline:none!important;outline-offset:0;box-shadow:none!important;
+}
 #packages #order form button:focus::after{
  content:"";position:absolute;inset:1px;border-radius:50%;pointer-events:none;
 }
@@ -513,7 +517,7 @@ html[data-theme=dark] #packages #order .orderLink{background:#303034;box-shadow:
 <svg viewBox="0 0 430 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="orderSilk"><stop stop-color="#664ad0" stop-opacity="0"/><stop offset="1" stop-color="#7ee9ff" stop-opacity=".24"/></linearGradient></defs>
 <g fill="url(#orderSilk)" stroke="#beecff80"><path d="M80 245C310 210 280 20 485 -18V270H80Z"/><path d="M100 245C310 225 310 42 485 14V270H100Z" stroke-opacity=".5"/></g>
 <g fill="url(#orderSilk)" stroke="#aecaff44"><path d="M115 250C350 232 280 78 485 38V275H115Z"/><path d="M160 250C355 223 330 90 485 65V275H160Z"/></g></svg>
-<form method="dialog"><span id="orderTier"></span><button aria-label="Close package" autofocus>×</button></form>
+<form method="dialog"><span id="orderTier" tabindex="-1" autofocus></span><button type="submit" aria-label="Close package">×</button></form>
 <h3 id="orderTitle"></h3><div class="amountLine"><b id="orderPrice"></b><span>/ project</span></div>
 </div>
 <div class="summaryBody"><p id="orderDesc"></p>
@@ -610,7 +614,10 @@ update();card.querySelector('button').onclick=event=>{
  $('orderRevisions').textContent=revisions;
  $('breakdown').hidden=!active;
  $('breakdown').textContent=active?money(base)+' base price + '+money(extra)+' fast delivery':'';
- $('order').showModal();$('order').scrollTop=0
+ packageDialog.showModal()
+ // Keep initial focus inside the sheet, before the close control in tab order.
+ $('orderTier').focus({preventScroll:true})
+ packageDialog.scrollTop=0
 };$('plans').appendChild(card)
 })}
 const more=$('more-tools'),options=$('service-options');

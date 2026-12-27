@@ -119,10 +119,9 @@
 
 (() => {
   const root=document.documentElement,menu=document.querySelector('.menu-toggle');
-  let saved;
-  try{saved=localStorage.getItem('pratik-theme')}catch{}
-  let dark=saved==='dark';
-  root.dataset.theme=dark?'dark':'light';
+  // The theme choice belongs to this page only.
+  let dark=false;
+  root.dataset.theme='light';
   if(!menu)return;
   const button=document.createElement('button');
   button.className='glass-mode';button.type='button';
@@ -167,13 +166,12 @@ html[data-theme=dark] .glass-mode.flow .lens{background:#444448bd;border-color:#
     style.setProperty('--day',1-position);style.setProperty('--night',position);
     style.setProperty('--stretch',stretch);style.setProperty('--rise',1+(stretch-1)*.75);
   }
-  function apply(value,persist=true){
+  function apply(value){
     dark=value;root.dataset.theme=value?'dark':'light';
     button.setAttribute('aria-checked',String(value));
-    if(persist)try{localStorage.setItem('pratik-theme',root.dataset.theme)}catch{}
     draw(+value);
   }
-  apply(dark,false);
+  apply(false);
   function finish(value){
     pointer=null;button.classList.remove('dragging');button.classList.add('flow');
     clearTimeout(timer);apply(value);timer=setTimeout(()=>button.classList.remove('flow'),350);
@@ -197,5 +195,5 @@ html[data-theme=dark] .glass-mode.flow .lens{background:#444448bd;border-color:#
   button.onpointercancel=button.onlostpointercapture=e=>{if(e.pointerId===pointer)finish(dark)};
   button.onclick=e=>{if(!ignoreClick||!e.detail)finish(!dark);ignoreClick=false};
   button.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();finish(e.key==='ArrowRight')}};
-  window.addEventListener('storage',e=>{if(e.key==='pratik-theme')apply(e.newValue==='dark',false)});
+  window.addEventListener('pageshow', event => { if (event.persisted) apply(false); });
 })();

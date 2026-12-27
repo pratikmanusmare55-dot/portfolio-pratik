@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="../../typography.css?v=1">
 <style>
 
-*{box-sizing:border-box}body{--bg:#fafbff;--paper:white;--soft:#f6f8fb;--line:#e6eaf1;--ink:#192639;--sub:#68758a;--blue:#0071e3;--teal:#008471;--dot:#b7cbe4;--wash:#deebff;margin:0;color:var(--ink);font:14px var(--font);background:radial-gradient(var(--dot) .8px,transparent 1px) center top/22px 22px,radial-gradient(ellipse at 40% 40%,var(--wash),transparent 76%),var(--bg);min-height:100vh;text-align:center;padding:30px 0 42px}
+*{box-sizing:border-box}body{--bg:#fafbff;--paper:white;--soft:#f6f8fb;--line:#e6eaf1;--ink:#192639;--sub:#68758a;--blue:#0071e3;--teal:#008471;--dot:#b7cbe4;--wash:#deebff;margin:0;color:var(--ink);font:14px var(--font);background:radial-gradient(var(--dot) .8px,transparent 1px) center top/19px 19px,radial-gradient(ellipse at 40% 40%,var(--wash),transparent 76%),var(--bg);min-height:100vh;text-align:center;padding:30px 0 42px}
 body.dark{--bg:#090f19;--wash:#102b50;--paper:#141f2f;--soft:#0d1625;--line:#2a3951;--ink:white;--sub:#adbdd3;--blue:#54abff;--teal:#53ebca;--dot:#34455a;color-scheme:dark}
 button,select{cursor:pointer;color:inherit;background:none;border:0;font:inherit}button:hover{filter:brightness(.91);color:var(--blue)}#mode{position:absolute;right:3%;top:16px;border-radius:100%;width:34px;height:34px;font-size:21px;background:var(--paper);box-shadow:0 2px 9px #13264e12}
 h1{font:clamp(16px,1.5vw,21px)/1.5 var(--font);margin:0 auto 18px;letter-spacing:-.45px;width:85%}
@@ -25,7 +25,7 @@ aside,section{padding:1.25em;border-right:1px solid var(--line);overflow:hidden}
 .line{padding:1em .1em;border-bottom:1px solid var(--line);font-weight:bold}
 .tool{padding:.85em .7em;border-radius:.75em;border:1px solid var(--line);margin-top:.65em;gap:1em}.tool svg{font-size:1.28em}.tool.on,.node.on{border-color:var(--blue);box-shadow:0 0 0 .22em #208aff19,0 .6em 1em #1964b215}
 small{display:block;color:var(--sub);margin-top:.32em;font-size:.9em;line-height:1.4}
-.canvas{position:relative;background:radial-gradient(var(--dot) .055em,transparent .075em) 0 0/1.5em 1.5em,var(--soft)}
+.canvas{position:relative;background:radial-gradient(var(--dot) .055em,transparent .075em) 0 0/19px 19px,var(--soft)}
 #play,.branch,.node,.tag{position:absolute;transform:translateX(-50%);left:50%;z-index:1}
 #play,.branch,.tag{border-radius:2em;background:#f59012;color:white;padding:.43em 1em;top:1.35em;font-weight:bold}
 #play:hover{color:white}.branch{top:16.3em;background:var(--line);color:var(--ink)}.tag{top:20.6em;background:#0071e3;font-size:.95em;left:25%}.tag.other{left:75%;background:#7356e6}
@@ -97,7 +97,7 @@ h1{margin-bottom:54px}
 }
 @media(max-width:355px){#scenario{padding-left:5px;padding-right:20px}.select-wrap:after{right:7px}#run{padding-inline:7px;min-width:78px}}
 </style>
-<button id=mode aria-label="Toggle color theme">☾</button>
+<body data-dot-grid><button id=mode aria-label="Toggle color theme">☾</button>
 <h1>See how a new inquiry moves from your website to your CRM<br> and gets a personal reply in seconds.</h1>
 <div class=control><div class=note><span class="ink-writing">Watch it <br>in action!</span><svg viewBox="0 0 86 28" style="height:28px" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M3 4Q28 39 77 10 M58 8L78 10 66 23"/></svg></div><div class="select-wrap"><select id=scenario aria-label="Choose workflow"><option>Client onboarding</option><option>Lead follow-up</option><option>Weekly reporting</option></select></div><button id=run>Run demo</button></div>
 <p>Tools behind the automation</p><div id=brands></div>
@@ -228,88 +228,4 @@ if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{
 });})();</script><style>
 body.wave-grid,.canvas.wave-grid{isolation:isolate;background-image:none}
 body.wave-grid{position:relative;background:radial-gradient(ellipse at 40% 40%,var(--wash),transparent 76%),var(--bg)}
-.wave-dots{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-</style>
-<script>
-(()=>{
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const layers=[document.body,document.querySelector('.canvas')].map((host,i)=>{
-   const c=document.createElement('canvas'),ctx=c.getContext('2d');
-   if(!ctx)return null;
-   c.className='wave-dots';c.setAttribute('aria-hidden','true');
-   host.prepend(c);host.classList.add('wave-grid');
-   return {host,c,ctx,inner:i===1};
- }).filter(Boolean);
- let t=0,last=0,id=0,pointer=null,touchEnd,bursts=[],dirty=true;
- function resize(){
-   wake();
-   for(const l of layers){
-     const w=l.c.clientWidth,h=l.c.clientHeight;
-     if(!w||!h)continue;
-     const scale=Math.min(2,devicePixelRatio||1,Math.sqrt(4000000/(w*h)));
-     l.w=w;l.h=h;l.c.width=Math.round(w*scale);l.c.height=Math.round(h*scale);
-     l.ctx.setTransform(l.c.width/w,0,0,l.c.height/h,0,0);
-   }
-   dirty=true;
- }
- function render({ctx,c,w,h,inner},dark){
-   if(!w||!h)return;
-   const rect=c.getBoundingClientRect(),gap=22;
-   ctx.clearRect(0,0,w,h);
-   ctx.fillStyle=dark?'#bad7ff':'#192a41';
-   const mx=pointer?pointer.x-rect.left:-999,my=pointer?pointer.y-rect.top:-999;
-   for(let x=(w%gap)/2-gap;x<w+gap;x+=gap){
-     const sx=x*.017-t*1.7;
-     for(let y=11;y<h+gap;y+=gap){
-       const wave=Math.sin(sx+y*.009);
-       let dy=wave*3.6+Math.cos(y*.021-x*.007-t*1.1)*1.5;
-       let dx=Math.cos(x*.013+y*.012-t*1.4)*1.7;
-       let e=((wave+1)*.5)**4*.65;
-       const a=x-mx,b=y-my;
-       if(a*a+b*b<40000){
-         const f=Math.exp(-(a*a+b*b)/7000);
-         dx+=a*f*.22;dy+=b*f*.22;e+=f;
-       }
-       for(const p of bursts){
-         const u=x+rect.left-p.x,v=y+rect.top-p.y,r=Math.sqrt(u*u+v*v)||1,age=t-p.time;
-         const f=Math.exp(-(((r-age*190)/25)**2))*(1-age/3);
-         dx+=u/r*f*7;dy+=v/r*f*7;e+=f;
-       }
-       e=Math.min(1,e);
-       ctx.globalAlpha=(.22+e*.43)*(inner ? .57:1)*(dark ? .78:1);
-       ctx.beginPath();ctx.arc(x+dx,y+dy,(.88+e*1.05)*(inner ? .85:1),0,Math.PI*2);ctx.fill();
-     }
-   }
- }
- function tick(now){
-   id=0;
-   if(!showing||document.hidden||motion.matches||paused){last=0;return}
-   if(dirty||!last||now-last>=30){
-     t+=last?Math.min(.06,(now-last)/1000):0;last=now;dirty=false;
-     bursts=bursts.filter(p=>t-p.time<3);
-     const dark=document.body.classList.contains('dark');
-     layers.forEach(l=>render(l,dark));
-   }
-   id=requestAnimationFrame(tick);
- }
- function wake(){
-   layers.forEach(l=>{l.c.hidden=motion.matches;l.host.classList.toggle('wave-grid',!motion.matches)});
-   if(!id&&showing&&!paused&&!motion.matches&&!document.hidden)id=requestAnimationFrame(tick);
- }
- function track(e){pointer={x:e.clientX,y:e.clientY}}
- document.addEventListener('pointermove',track,{passive:true});
- document.addEventListener('pointerdown',e=>{
-   if(paused||motion.matches)return;
-   track(e);bursts.push({...pointer,time:t});bursts=bursts.slice(-3);
-   if(e.pointerType==='touch'){clearTimeout(touchEnd);touchEnd=setTimeout(()=>pointer=null,750)}
- },{passive:true});
- document.documentElement.addEventListener('pointerleave',()=>pointer=null);
- document.addEventListener('pointercancel',()=>pointer=null);
- document.addEventListener('visibilitychange',wake);
- document.addEventListener('click',wake);
- motion.addEventListener('change',resize);
- const update=window.updatePreview;
- if(update)window.updatePreview=(...args)=>{update(...args);wake()};
- const ro=new ResizeObserver(resize);layers.forEach(l=>ro.observe(l.host));resize();
-})();
-</script></html>
+</style><script src="../portfolio-wave.js?v=soft19"></script></html>

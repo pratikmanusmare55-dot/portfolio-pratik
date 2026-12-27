@@ -241,7 +241,7 @@ html[data-theme=dark] #work{--soft:#aaaab2;--rule:#ffffff26;--blue:#60acff}
 #work button:focus-visible,#work a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 #work .item,#work .steps{display:flex;align-items:center}
 #work h2{margin-bottom:36px;font-size:clamp(40px,4.65vw,68px);letter-spacing:-.065em;line-height:1.045;font-weight:600}#work h2 span{color:var(--soft)}
-#work svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}#work #spot{display:grid;grid-template-columns:1.56fr 1fr;gap:clamp(30px,4.5vw,74px);align-items:center}#work .stage{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;min-width:0;display:grid;place-items:center;aspect-ratio:1.32;touch-action:pan-y;width:100%;background:var(--wash)}#work .stage:before{content:"";position:absolute;inset:0;background:radial-gradient(#fff7 .8px,transparent 1px) 0 0/5px 5px;mask-image:linear-gradient(135deg,black,transparent 48%,#0006);z-index:-1}#work [data-n="0"]{--wash:radial-gradient(ellipse at 20% 0%,#edfbff,transparent 60%),linear-gradient(145deg,#9fe4fa,#98bdff 58%,#687fe4)}#work [data-n="1"]{--wash:radial-gradient(ellipse at top right,#415a8b,transparent 70%),linear-gradient(145deg,#101727,#1e2b52)}#work [data-n="2"]{--wash:linear-gradient(135deg,#effff9,#a2e0d8 55%,#6bb3cf)}#work [data-n="3"]{--wash:linear-gradient(145deg,#fff1fe,#d8beff 58%,#a495ff)}[data-theme=dark] #work .stage:after{content:"";position:absolute;inset:0;background:#0c102f50;z-index:-1}#work .stage img{display:block;position:absolute;width:93%;height:93%;object-fit:contain;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+#work svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}#work #spot{display:grid;grid-template-columns:1.56fr 1fr;gap:clamp(30px,4.5vw,74px);align-items:center}#work .stage{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;min-width:0;display:grid;place-items:center;aspect-ratio:1.32;touch-action:pan-y;width:100%;background:var(--wash)}#work .stage:not(.wave-grid):before{content:"";position:absolute;inset:0;background:radial-gradient(#fff7 .8px,transparent 1px) 0 0/19px 19px;mask-image:linear-gradient(135deg,black,transparent 48%,#0006);z-index:-1}#work [data-n="0"]{--wash:radial-gradient(ellipse at 20% 0%,#edfbff,transparent 60%),linear-gradient(145deg,#9fe4fa,#98bdff 58%,#687fe4)}#work [data-n="1"]{--wash:radial-gradient(ellipse at top right,#415a8b,transparent 70%),linear-gradient(145deg,#101727,#1e2b52)}#work [data-n="2"]{--wash:linear-gradient(135deg,#effff9,#a2e0d8 55%,#6bb3cf)}#work [data-n="3"]{--wash:linear-gradient(145deg,#fff1fe,#d8beff 58%,#a495ff)}[data-theme=dark] #work .stage:after{content:"";position:absolute;inset:0;background:#0c102f50;z-index:-1}#work .stage img{display:block;position:absolute;width:93%;height:93%;object-fit:contain;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
 @media(hover:hover){#work .item:hover,#work .explore:hover{color:var(--blue)}}#work .item{width:100%;min-height:70px;text-align:left;gap:17px;font-size:clamp(18px,1.55vw,23px);letter-spacing:-.04em;font-weight:550}#work .item b{flex:1;font-weight:inherit}#work .item svg{width:19px;color:var(--soft)}#work article{border-bottom:1px solid var(--rule)}#work article:first-child{border-top:1px solid var(--rule)}#work .item[aria-expanded=true] svg{color:var(--blue)}#work .item[aria-expanded=true] .vert{display:none}#work .in{padding:0 0 25px 0}#work .in p{color:var(--soft);line-height:1.55;max-width:46ch}#work .meta{font-size:13px;font-weight:500;color:var(--soft);margin:15px 0 20px}#work .explore{display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:550;color:var(--blue);min-height:40px}#work .in .explore{padding:0 20px;background:#0071e3;color:white;border-radius:32px}#work .in .explore:hover{background:#005bbd}#work .steps{gap:0;position:absolute;bottom:10px;left:50%;transform:translateX(-50%)}#work .steps button{height:36px;width:29px;display:grid;place-items:center}#work .steps button:after{content:"";width:7px;height:7px;border-radius:10px;background:#fff9;box-shadow:0 0 2px #0003}#work .steps [aria-current=true]:after{width:22px;background:white}#work .foot{margin:24px 0 0;color:var(--soft);font-size:13px;gap:16px}#work [hidden]{display:none!important}
 
 @media(max-width:940px){#work #spot{grid-template-columns:1.22fr 1fr;gap:22px}#work .item{min-height:60px}#work .in p{font-size:15px}#work .in{padding-bottom:16px}#work .meta{margin:12px 0}}
@@ -256,7 +256,7 @@ html[data-theme=dark] #work{--soft:#aaaab2;--rule:#ffffff26;--blue:#60acff}
  #packages #service-options small{color:var(--ink-2)}
 }
 @media(prefers-reduced-transparency:reduce){#packages #service-options{background:var(--paper)!important}}
-</style><script>if(location.hash==='#expertise')location.replace('expertise.html')</script><script defer src="assets/portfolio-wave.js?v=1"></script><script defer src="assets/price-finishes.js?v=1"></script></head>
+</style><script>if(location.hash==='#expertise')location.replace('expertise.html')</script><script defer src="assets/portfolio-wave.js?v=soft19"></script><script defer src="assets/price-finishes.js?v=1"></script></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
@@ -287,7 +287,7 @@ html[data-theme=dark] #work{--soft:#aaaab2;--rule:#ffffff26;--blue:#60acff}
       <div class="hero-scene container" id="dashboard-preview">
         <div class="hero-glow" aria-hidden="true"></div>
         <div style="position:relative;padding-top:calc(59.556% + 49px)">
-          <iframe title="Dashboard slides — Performance, Clients and Workflows" src="./assets/dashboard-motion-v2.html?v=type1" style="position:absolute;inset:0;border:0;width:100%;height:100%;display:block;color-scheme:inherit;background:transparent"></iframe>
+          <iframe title="Dashboard slides — Performance, Clients and Workflows" src="./assets/dashboard-motion-v2.html?v=soft19" style="position:absolute;inset:0;border:0;width:100%;height:100%;display:block;color-scheme:inherit;background:transparent"></iframe>
         </div>
       </div>
       <div class="scroll-cue" aria-hidden="true">Scroll to explore <span>↓</span></div>
@@ -302,7 +302,7 @@ n8n</span><span class="stack-brand"><img src="https://www.google.com/s2/favicons
 </section>
 
     <section id="automation-studio" aria-label="Interactive automation demo" style="width:100%;max-width:none;padding:0;margin:0">
-      <iframe title="Pratik — Automation Studio" loading="lazy" style="display:block;width:100%;height:950px;border:0" src="./assets/automation-studio/index.html?v=wave1"></iframe>
+      <iframe title="Pratik — Automation Studio" loading="lazy" style="display:block;width:100%;height:950px;border:0" src="./assets/automation-studio/index.html?v=soft19"></iframe>
     </section>
     <script>
     (() => {

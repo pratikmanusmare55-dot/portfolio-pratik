@@ -162,3 +162,19 @@ html[data-theme=dark] .bot-head > g > rect { fill: #0071e3; }
   16.13%, 22.58%, 51.61%, 80.65% { opacity: 1; transform: scaleY(1); }
   32.26%, 38.71% { opacity: 1; transform: scaleY(.19745); }
 }
+
+/* Keep navigation centered independently of the side controls. */
+.site-header{background:#fff;border:0}
+html[data-theme=dark] .site-header{background:#101011}
+.site-header .nav-shell{width:100%;max-width:none;padding-inline:max(3.125vw,env(safe-area-inset-left),env(safe-area-inset-right),16px);gap:10px}
+@media(min-width:701px){
+.site-header .nav-shell{display:grid;grid-template-columns:1fr auto 1fr;height:70px;padding-block:0}
+.nav-shell>*{grid-row:1}
+.nav-shell .wordmark{grid-column:1;justify-self:start}
+.nav-shell .desktop-nav{grid-column:2;gap:clamp(2px,1.1vw,24px);margin:0}
+.site-header .desktop-nav a,.site-header .nav-contact{font-size:clamp(14px,1.02vw,17px);font-weight:600;letter-spacing:-.015em;color:var(--ink);line-height:22px;padding:8px clamp(8px,.55vw,12px);border-radius:5px;transition:background .22s}
+.site-header .desktop-nav a:hover,.site-header .nav-contact:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.nav-shell .nav-contact,.site-header .nav-shell button.glass-mode{grid-column:3;justify-self:end;margin:0}
+.site-header .nav-shell .nav-contact{margin-right:clamp(86px,5.5vw,104px)}
+}
+@media(max-width:700px){.site-header .nav-shell{padding-right:10px;gap:6px}}

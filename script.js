@@ -85,9 +85,43 @@
   window.addEventListener("resize", () => {
     if (window.innerWidth > 700) setMenu(false);
   }, { passive: true });
-  function setHeaderScroll() { header?.classList.toggle("scrolled", window.scrollY > 8); }
-  setHeaderScroll();
-  window.addEventListener("scroll", setHeaderScroll, { passive: true });
+  if (header) {
+    const style = document.createElement("style");
+    style.textContent = `
+      .site-header { transition: transform .56s cubic-bezier(.32,0,.16,1), box-shadow .2s !important }
+      .site-header.away { transform: translate3d(0,calc(-100% - 2px),0); box-shadow: none; pointer-events: none }
+      @media (prefers-reduced-motion: reduce) { .site-header { transition: none !important } }
+    `;
+    document.head.append(style);
+
+    // Measure travel from the last direction change, ignoring elastic overscroll.
+    let pivot = window.scrollY;
+    function showHeader() {
+      header.classList.remove("away");
+      pivot = Math.max(0, window.scrollY);
+    }
+    function setHeaderScroll() {
+      const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+      header.classList.toggle("scrolled", y > 8);
+      if (y < 12 || toggle?.getAttribute("aria-expanded") === "true" || header.querySelector(":focus-visible")) {
+        return showHeader();
+      }
+      if (header.classList.contains("away")) {
+        pivot = Math.max(y, pivot);
+        if (pivot - y >= 14) showHeader();
+      } else {
+        pivot = Math.min(y, pivot);
+        if (y > header.offsetHeight + 10 && y - pivot >= 32) {
+          header.classList.add("away");
+          pivot = y;
+        }
+      }
+    }
+    header.addEventListener("focusin", showHeader);
+    window.addEventListener("pageshow", showHeader);
+    window.addEventListener("scroll", setHeaderScroll, { passive: true });
+    setHeaderScroll();
+  }
 
   const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const reveals = document.querySelectorAll(".reveal");

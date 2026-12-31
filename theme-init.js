@@ -16,7 +16,7 @@
       else sessionStorage.removeItem(key);
     } catch {}
   }
-  set(!reload && (transfer === 'dark' || read()));
+  set(!reload && (transfer === 'dark' || (transfer !== 'light' && read())));
   if (transfer !== null) {
     url.searchParams.delete('pratikTheme');
     try { history.replaceState(history.state, '', url.href); } catch {}

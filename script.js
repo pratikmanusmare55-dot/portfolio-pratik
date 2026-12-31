@@ -153,9 +153,11 @@
 
 (() => {
   const root=document.documentElement,menu=document.querySelector('.menu-toggle');
-  // The theme choice belongs to this page only.
-  let dark=false;
-  root.dataset.theme='light';
+  let dark=root.dataset.theme==='dark';
+  // New tabs opened with noopener do not inherit sessionStorage.
+  const newTabs = [...document.querySelectorAll('a[target="_blank"][href]')]
+    .filter(a=>a.origin===location.origin && a.pathname.endsWith('.html'))
+    .map(a=>[a,a.getAttribute('href')]);
   if(!menu)return;
   const button=document.createElement('button');
   button.className='glass-mode';button.type='button';
@@ -201,11 +203,19 @@ html[data-theme=dark] .glass-mode.flow .lens{background:#444448bd;border-color:#
     style.setProperty('--stretch',stretch);style.setProperty('--rise',1+(stretch-1)*.75);
   }
   function apply(value){
-    dark=value;root.dataset.theme=value?'dark':'light';
+    dark=value;
+    if(window.portfolioTheme) window.portfolioTheme.set(value);
+    else root.dataset.theme=value?'dark':'light';
+    for(const [link,original] of newTabs){
+      if(!dark){link.setAttribute('href',original);continue}
+      const destination=new URL(original,document.baseURI);
+      destination.searchParams.set('pratikTheme','dark');
+      link.href=destination.href;
+    }
     button.setAttribute('aria-checked',String(value));
     draw(+value);
   }
-  apply(false);
+  apply(dark);
   function finish(value){
     pointer=null;button.classList.remove('dragging');button.classList.add('flow');
     clearTimeout(timer);apply(value);timer=setTimeout(()=>button.classList.remove('flow'),350);
@@ -229,5 +239,5 @@ html[data-theme=dark] .glass-mode.flow .lens{background:#444448bd;border-color:#
   button.onpointercancel=button.onlostpointercapture=e=>{if(e.pointerId===pointer)finish(dark)};
   button.onclick=e=>{if(!ignoreClick||!e.detail)finish(!dark);ignoreClick=false};
   button.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();finish(e.key==='ArrowRight')}};
-  window.addEventListener('pageshow', event => { if (event.persisted) apply(false); });
+  window.addEventListener('pageshow', event => { if (event.persisted) apply(window.portfolioTheme?.read() ?? dark); });
 })();
